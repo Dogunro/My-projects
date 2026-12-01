@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      My Chess Website.com
+    </title>
+
+    <link rel="stylesheet" href="Chess-website.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+ 
+<style>
+  p{
+  color: white ;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  margin: 0;
+  height: 100%;
+}
+
+
+.div-1{
+  background-color: #001738;
+  margin: 0;
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-bottom: 17px;
+}
+
+.openings-Academy{
+  color: yellow;
+  position: relative;
+  top:-20px;
+}
+
+.knight{
+  color: yellow;
+  font-size: 50px;
+}
+
+.paragraph-1{
+  font-size: 20px;
+font-weight: bold;
+  text-align: center;
+}
+
+.chess-word{
+  color: white;
+  position: relative;
+  top: -20px;
+}
+
+.head{
+  display: flex;
+  flex-direction: row;
+  font-size: 10px;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.home{
+  text-decoration:underline;
+  text-underline-offset: 15px;
+  text-decoration-thickness: 3px;
+  text-decoration-color: yellow;
+  cursor: pointer;
+}
+
+.welcome{
+  color: yellow;
+  font-size: 17px;
+}
+
+.div-2{
+  background-color: #001738;
+  position: relative;
+  width: 100%
+}
+
+.welcome{
+  position: absolute;
+  top: 25px;
+  font-size: 14px;
+  left: 20px;
+  color: yellow;
+  font-weight: bold;
+}
+
+.background{
+  width: 100%;
+  display: block;
+}
+
+.chess-opening{
+  font-size: 30px;
+  position: absolute;
+  top: 40px;
+  left: 25px;
+  font-weight: bold;
+}
+
+.academy{
+  color: yellow;
+  font-size: 30px;
+  position: absolute;
+  top: 76px;
+  left: 25px;
+  font-weight: bold;
+}
+
+.learn{
+  position: absolute;
+  font-size: 14px;
+  left:25px;
+  top: 130px;
+  }
+
+.start-learning{
+  position: absolute;
+  background-color: yellow;
+  color: black;
+  border-radius: 30px;
+  padding-top: 12px;
+  padding-right: 34px;
+  padding-bottom: 12px;
+  padding-left: 19px;
+  top: 180px;
+  left: 25px;
+  font-weight: bold;
+  border: none;
+}
+
+.div-3{
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  background-color: #001738;
+  padding: 10px;
+  position: relative;
+  height: 3550px;
+}
+
+.book{
+  font-size: 26px;
+}
+
+.opening-lesson{
+  font-size: 20px;
+  margin-bottom: 0;
+  font-weight: bold;
+  
+}
+
+.explore{
+  display: block;
+  grid-column: 1 / 3;
+  
+  margin-left: 50px;
+  margin-top: 0;
+  font-size: 14px;
+  align-items: center;
+  position: absolute;
+  gap: 1px;
+  padding: 0;
+  top: 45px;
+}
+
+.white-1{
+  background-color: white;
+  display: flex;
+  align-items: start;
+  gap: 10px;
+color: black;
+  padding: 10px;
+  position: absolute;
+  top: 110px;
+  width: 360px;
+  margin-left: 20px;
+  margin-right: 20p;
+  border-radius: 20px;
+  height: 150px;
+  flex-direction: row;
+  padding-left: 12px;
+  padding-top: 16px;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.notation-1{
+  color: black;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.knight-icon, .pawn-icon, .Queens-icon, .sicilian-icon{
+  font-size: 56px;
+  color: black;
+  display: inline-block;
+  line-height: 1;
+  
+}
+
+.italian-game, .spanish-game, .gambit-game, .sicilian-game{
+  font-size: 16px;
+  color: black;
+  font-weight: bold;
+}
+
+.italian{
+  margin: 0;
+  display: block;
+}
+
+.italian-wordings{
+  color: black;
+  font-size: 12px;
+  
+}
+
+.wordings, .wordings-3{
+  margin-top: 0;
+  position: relative;
+  top: -10px;
+  }
+
+.learnmore{
+  font-size: 15px;
+  background-color: #001738;
+  border-radius: 20px;
+  padding-left: 12px;
+  padding-top: 8px;
+  padding-right: 15px;
+  color: white;
+  padding-bottom: 8px;
+  border: none;
+}
+
+.white-2{
+  background-color: white;
+  display: flex;
+  align-items: start;
+  gap: 10px;
+color: black;
+  padding: 10px;
+  position: absolute;
+  top: 300px;
+  width: 360px;
+  margin-left: 20px;
+  margin-right: 20p;
+  border-radius: 20px;
+  height: 150px;
+  flex-direction: row;
+  padding-left: 12px;
+  padding-top: 16px;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.wordings-2{
+    margin-top: 0;
+  position: relative;
+  top: -1px;
+}
+
+.white-3{
+  background-color: white;
+  display: flex;
+  align-items: start;
+  gap: 10px;
+color: black;
+  padding: 10px;
+  position: absolute;
+  top: 490px;
+  width: 360px;
+  margin-left: 20px;
+  margin-right: 20p;
+  border-radius: 20px;
+  height: 150px;
+  flex-direction: row;
+  padding-left: 12px;
+  padding-top: 16px;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.white-4{
+  background-color: white;
+  display: flex;
+  align-items: start;
+  gap: 10px;
+color: black;
+  padding: 10px;
+  position: absolute;
+  top: 680px;
+  width: 360px;
+  margin-left: 20px;
+  margin-right: 20p;
+  border-radius: 20px;
+  height: 150px;
+  flex-direction: row;
+  padding-left: 12px;
+  padding-top: 16px;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.white-5{
+  background-color: white;
+  display: flex;
+  align-items: start;
+  gap: 10px;
+color: black;
+  padding: 10px;
+  position: absolute;
+  top: 870px;
+  width: 360px;
+  margin-left: 20px;
+  margin-right: 20p;
+  border-radius: 20px;
+  height: 150px;
+  flex-direction: row;
+  padding-left: 12px;
+  padding-top: 16px;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.white-6{
+  background-color: white;
+  display: flex;
+  align-items: start;
+  gap: 10px;
+color: black;
+  padding: 10px;
+  position: absolute;
+  top: 1070px;
+  width: 360px;
+  margin-left: 20px;
+  margin-right: 20p;
+  border-radius: 20px;
+  height: 150px;
+  flex-direction: row;
+  padding-left: 12px;
+  padding-top: 16px;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.one{
+  font-size: 20px;
+  position: absolute;
+  color: #001738;
+}
+
+.grid{
+  font-size: 40px;
+}
+
+
+
+  
+.principles{
+  
+  width: 250px;
+}
+
+
+
+.line-1{
+  color: white;
+  font-size: 13px;
+}
+
+
+.control{
+font-weight: bold;
+  font-size: 14px;
+}
+
+.center{
+  font-size: 12px;
+}
+
+.pieces{
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.queen{
+  font-weight: bold;
+  font-size: 14px;
+}
+
+  .innerdiv{
+    background-color: #001738;
+    margin: 0;
+    top: 1265px;
+    border-radius: 12px;
+    height: 550px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+    padding: 5px 10px 5px 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+    border: 1px solid #0c2951;
+    width: 92%;
+  }
+  
+  .innerdiv-1{
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    width: 100%;
+    height: 85px;
+  }
+
+  .brain{
+    font-size: 40px;
+    position: relative; 
+  top: 10px;
+  }
+
+  .opening-principle{
+    color: white;
+    font-weight: bold;
+    font-size: 21px;
+    margin-top: 5px;
+  }
+
+  .principles{
+    display: flex;
+    flex-direction: column;
+  }
+
+  .follow{
+    color: white;
+  position: relative;
+  top: -35;
+    font-size: 14px;
+  }
+
+  
+.circle{
+  width: 30px;
+  height: 30px;
+  border: 1px solid black;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: yellow;
+}
+
+  .grid-1{
+    font-size: 30px;
+    color: white;
+  }
+
+  .control{
+    font-weight: bold;
+    font-size: 15px;
+  }
+
+  .word{
+    font-size: 10px;
+    color: white;
+  position: relative;
+  top: -3px;
+  }
+
+  .innerdiv-2{
+    background-color: #0c2951;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 75px;
+    width: 100%;
+    gap: 8px;
+    padding: 5px 5px 5px 8px;
+  box-sizing: border-box;
+    border-radius: 12px;
+}
+
+.q-icon{
+  font-size: 36px;
+  color: yellow;
+}
+
+.choose{
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.l-best{
+  font-size: 12px;
+}
+
+.final-div{
+  background-color: #001738;
+  border: 1px solid #0c2951;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  flex-direction: column;
+  position: absolute;
+  margin: 0;
+  top: 2800px;
+  left: 50%;
+    transform: translateX(-50%);
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.white-openings{
+    font-size: 12px;
+  background-color: #A67C52;
+  border-radius: 20px;
+  padding-left: 12px;
+  padding-top: 8px;
+  padding-right: 15px;
+  padding-bottom: 8px;
+  border: none;
+  align-self: center;
+   width: 41%;
+  color: black;
+    justify-self: center;
+}
+
+.k-icon{
+  font-size: 150px;
+  color: black;
+  margin-left: 120px;
+  margin-top: 10px;
+}
+
+.big-1{
+  min-height: 300px;
+  width: 92%;
+  display: grid;
+  position: absolute;
+  left: 50%;
+  padding: 10px;
+  transform: translateX(-50%);
+  background-color: #F5F0E6;
+  grid-template-columns: 1fr;
+  margin-top: 10px;
+  border-radius: 12px;
+}
+.first{
+  color: black;
+  font-size: 12px;
+  justify-self: center;
+}
+
+.playing-white{
+  color: black;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 0;
+  margin-left: 110px;
+}
+
+
+
+.big-2{
+  min-height: 300px;
+  top: 440px;
+    width: 92%;
+  display: grid;
+  position: absolute;
+  left: 50%;
+  padding: 10px;
+  transform: translateX(-50%);
+  background-color: #0c2951;
+  grid-template-columns: 1fr;
+  margin-top: 10px;
+  border-radius: 12px;
+}
+
+.k-icon-2{
+  font-size: 150px;
+  color: white;
+  margin-left: 120px;
+  margin-top: 10px;
+}
+
+.playing-black{
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 0;
+  margin-left: 110px;
+}
+
+.first-2{
+  font-size: 12px;
+  justify-self: center;
+}
+
+.white-openings-2{
+    font-size: 12px;
+  background-color: #0c2951;
+  border-radius: 20px;
+  padding-left: 12px;
+  padding-top: 8px;
+  padding-right: 15px;
+  color: white;
+  padding-bottom: 8px;
+  border: none;
+  align-self: center;
+   width: 41%;
+    justify-self: center;
+   border: 2px solid yellow;
+}
+
+.can{
+font-size: 12px;
+}
+
+.challenge{
+  font-weight: bold;
+  font-size: 20px;
+}
+
+
+.final-div-2{
+  background-color: #001738;
+  border: 1px solid #0c2951;
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  flex-direction: column;
+  position: absolute;
+  margin: 0;
+  top: 842px;
+  left: 50%;
+    transform: translateX(-50%);
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+padding-bottom: 10px;
+}
+
+.chess-image{
+  margin-left: 30px;
+}
+
+.c-icon{
+  font-size: 36px;
+  color: yellow;
+   position: relative;
+  top: -290px;
+}
+
+.lower-div{
+  background-color: #0c2951;
+   border-radius: 13px;
+  min-height: 50px;
+  width: 89%;
+  padding: 18px;
+}
+
+.not{
+  font-size: 12px;
+}
+
+.defense{
+  background-color: #0c2951;
+   border: 1.5px solid yellow;
+  width: 95%;
+  color: white;
+  padding: 10px;
+   border-radius: 20px;
+}
+
+.main-defense{
+  min-height: 150px;
+  margin-top: 15px;
+   display: flex;
+  gap: 10px;
+   flex-direction: column;
+}
+
+.kn-icon{
+  color: yellow;
+   font-size: 50px;
+   position: relative;
+  top: -18px;
+}
+
+.oa{
+  color: yellow;
+}
+
+.size{
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.better{
+  font-size: 12px;
+}
+
+.lower-div-2{
+  display: flex;
+  justify-content: center;
+  border: 1px solid #0c2951;
+   min-height: 200px;
+   width: 100%;
+  position: absolute;
+  margin: 0;
+  top: 1480px;
+   padding-top: 20px;
+column-gap: 10px;
+background-color: #001738;
+}
+
+.end-icons{
+  font-size: 18px;
+  margin-top: 30px;
+  height: 33px;
+  width: 33px;
+  border-radius: 50%;
+   border: 2px solid #0c2951;
+   display: flex;
+  justify-content: center;
+   align-items: center;
+}
+
+.main-end-icons{
+   min-height: 16px;
+   width: 100%;
+  position: absolute;
+  margin: 0;
+  top: 1580px;
+   justify-content: center;
+  align-items: center;
+  column-gap: 10px;
+   display: flex;
+}
+
+.finishing{
+  font-size: 12px;
+  position: absolute;
+  top: 1660px;
+margin-left: 40%;
+}
+
+.grid-2{
+  display: grid;
+   grid-template-rows: 1fr 1fr 1fr;
+}
+</style>
+
+</head>
+  <body>
+    <main>
+      <div class="div-1">
+        
+        <p class="paragraph-1">
+        <span class="knight">♞</span> <span class="chess-word">Chess</span> <strong class="openings-Academy">Openings Academy</strong>
+          </p>
+
+        
+        <div class="head">
+          <p class="home">
+            Home
+          </p>
+
+          <p>
+            Openings
+          </p>
+
+          <p>
+            Principles
+          </p>
+
+          <p>
+            Choose Your Side
+          </p>
+
+          <p>
+            Challenge
+          </p>
+        </div>
+      </div>
+
+      <div class="div-2">
+         <img class="background" src="data:image/webp;base64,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" alt="Chess knight">
+        
+        <div>
+        <p class="welcome">
+          WELCOME TO
+        </p>
+
+          <p class="chess-opening">
+            Chess Openings
+          </p>
+
+          <p class="academy">
+            Academy
+          </p>
+
+          <p class="learn">
+            Learn the best openings and understand why they work.
+          </p>
+
+          
+          </div>
+        <button class="start-learning">
+            Start Learning <span class="arrow">&rightarrow;</span>
+          </button> 
+      </div>
+
+      <div class="div-3">
+        
+        <p class="book">
+          📖
+        </p>
+
+        <p class="opening-lesson">
+          Opening Lessons
+        </p>
+
+        <p class="explore">
+          Explore popular chess openings and learn there idea,moves and plans.
+        </p>
+       
+        <div class="grid-2">
+        <div class="white-1">
+            <div class="knight-icon">
+              ♞
+            </div>
+
+            <div class="italian">
+
+            <p class="italian-game">
+              Italian Game
+            </p>
+
+            <p class="notation-1">
+              1.e4 e5 2.Nf3 Nc6 3.Bc4
+            </p>
+
+              </div>
+
+          <div class="wordings">
+           <p class="italian-wordings">
+            A classic opening for White with good development and attacking chances.
+          </p>
+            </div>
+
+          <button class="learnmore">
+            Learn more &rightarrow;
+          </button>
+          
+        </div>
+
+        <div class="white-2">
+          <div class="pawn-icon">
+              ♟️
+            </div>
+
+            <div class="italian">
+
+            <p class="spanish-game">
+            Spanish Game
+            </p>
+
+            <p class="notation-1">
+              1.e4 e5 2.Nf3 Nc6 3.Bb5
+            </p>
+
+              </div>
+
+          <div class="wordings-2">
+           <p class="italian-wordings">
+            Build pressure on Black's knight and aims for a strong center.
+          </p>
+            </div>
+
+          <button class="learnmore">
+            Learn more &rightarrow;
+          </button>
+          
+        </div>
+
+        <div class="white-3">
+          <div class="Queens-icon">
+              ♕
+            </div>
+
+            <div class="italian">
+
+            <p class="gambit-game">
+              Queen's Gambit
+            </p>
+
+            <p class="notation-1">
+              1.d4 d5 2.c4
+            </p>
+
+              </div>
+
+          <div class="wordings-3">
+           <p class="italian-wordings">
+            A solid and flexible opening with long-term potential.
+          </p>
+            </div>
+
+          <button class="learnmore">
+            Learn more &rightarrow;
+          </button>
+          
+        </div>
+        
+<div class="white-4">
+        <div class="sicilian-icon">
+              ♞
+            </div>
+
+            <div class="italian">
+
+            <p class="sicilian-game">
+              Sicilian Defense
+            </p>
+
+            <p class="notation-1">
+              1.e4 c5 
+            </p>
+
+              </div>
+
+          <div class="wordings">
+           <p class="italian-wordings">
+            A dynamic opening for Black with counterattacking chances.
+          </p>
+            </div>
+
+          <button class="learnmore">
+            Learn more &rightarrow;
+          </button>
+          
+        </div>
+        
+<div class="white-5">
+        <div class="knight-icon">
+              ♟️
+            </div>
+
+            <div class="italian">
+
+            <p class="italian-game">
+            French Defense
+            </p>
+
+            <p class="notation-1">
+              1.e4 e6
+            </p>
+
+              </div>
+
+          <div class="wordings-2">
+           <p class="italian-wordings">
+            A solid and strong opening that controls the center.
+          </p>
+            </div>
+
+          <button class="learnmore">
+            Learn more &rightarrow;
+          </button>
+  </div>
+        
+.        <div class=white-6>
+        <div class="knight-icon">
+               ♜ 
+            </div>
+
+            <div class="italian">
+
+            <p class="italian-game">
+              Caro-Kann Defense
+            </p>
+
+            <p class="notation-1">
+              1.e4 c6 
+            </p>
+
+              </div>
+
+          <div class="wordings">
+           <p class="italian-wordings">
+            A realiable defense that leads to solid and strategic play.
+          </p>
+            </div>
+
+          <button class="learnmore">
+            Learn more &rightarrow;
+          </button>
+          
+        </div>
+
+        </div>
+        
+        
+        <div class="innerdiv">
+  <div class="innerdiv-1">
+    <div class="brain">
+   🧠 
+    </div>
+    <div class="principles">
+      <p class="opening-principle">
+        Opening Principles 
+      </p>
+
+      <p class="follow">
+        Follow this key rules to build a strong foundation.
+      </p>
+    </div>
+  </div>
+  <div class="innerdiv-2">
+    <div class="circle">
+      1
+    </div>
+    <div class="grid-1">
+      ▦
+    </div>
+    <div>
+      <p class="control">
+        Control the center 
+      </p>
+      <p class="word">
+        The center gives you more options and control.
+      </p>
+    </div>
+  </div>
+  <div class="innerdiv-2">
+    <div class="circle">
+      2
+    </div>
+    <div class="grid-1">
+      ♞ 
+    </div>
+    <div>
+      <p class="control">
+        Develop your pieces 
+      </p>
+      <p class="word">
+        Get your knights and bishops to active squares.
+      </p>
+    </div>
+  </div>
+
+  <div class="innerdiv-2">
+    <div class="circle">
+      3
+    </div>
+    <div class="grid-1">
+      ♜ 
+    </div>
+    <div>
+      <p class="control">
+        Castle early
+      </p>
+      <p class="word">
+        Keep your king safe and connect the rooks.
+      </p>
+    </div>
+  </div>
+
+  <div class="innerdiv-2">
+    <div class="circle">
+      4
+    </div>
+    <div class="grid-1">
+      ♟ 
+    </div>
+    <div>
+      <p class="control">
+        Don't move the same piece repeatedly.
+      </p>
+      <p class="word">
+        The center gives you more options and control.
+      </p>
+    </div>
+  </div>
+
+  <div class="innerdiv-2">
+    <div class="circle">
+      5
+    </div>
+    <div class="grid-1">
+    ♛
+    </div>
+    <div>
+      <p class="control">
+        Don't bring your queen out too early
+      </p>
+      <p class="word">
+        It can make your king vulnerable.
+      </p>
+    </div>
+  </div>
+</div>
+
+      </div>
+      <div class="final-div">
+        <p class="q-icon">
+            ♕
+        </p>
+        
+        <div>
+          <p class="choose">
+            Choose Your Side
+          </p>
+
+          <p class="l-best">
+            Learn from the best whether you play White or Black.
+          </p>
+        
+        <div class="big-1">
+          <p class="k-icon">
+            ♔
+          </p>
+
+          <p class="playing-white">
+            Playing White
+          </p>
+
+          <p class="first">
+            Learn first strong moves and attacking openings.
+          </p>
+
+          <button class="white-openings">
+            White Openings &rightarrow;
+          </button>
+        </div>
+
+          
+      </div>
+
+        <div class="big-2">
+          <p class="k-icon-2">
+            ♔
+          </p>
+
+          <p class="playing-black">
+            Playing Black
+          </p>
+
+          <p class="first-2">
+            Learn how to react to 1.e4 and 1.d5.
+          </p>
+
+          <button class="white-openings-2">
+            White Openings &rightarrow;
+          </button>
+        </div>
+      
+        <div class="final-div-2">
+        <p class="c-icon">
+            🏆 
+        </p>
+        
+        <div>
+          <p class="challenge">
+            Opening Challenge
+          </p>
+
+          <p class="can">
+            Can you find they best move?
+          </p>
+
+          <div class="Chess-image">
+            <img src="data:image/jpeg;base64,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" alt="Chess Board">
+          </div>
+
+          <div class="lower-div">
+            <p class="not">
+              1.e4 e5
+            </p>
+            <p class="not">
+              2.Nf3 Nc6
+            </p>
+            <p class="not">
+              3.Bc4
+            </p>
+          </div>
+          <div class="main-defense">
+            <button class="defense">
+            Sicilian Defense
+          </button>
+          <button class="defense">
+            Italian Game
+          </button>
+          <button class="defense">
+            French Defense 
+          </button>
+          </div>
+                 </div>
+        </div>
+          <div class="lower-div-2">
+            <p class="kn-icon">
+            ♞ 
+          </p>
+          <div>
+            <p class="size">
+              Chess <strong class="oa">Openings Academy</strong>
+            </p>
+
+            <p class="better">
+              Better Openings.Stronger Games. 
+            </p>
+          </div>
+          </div>
+
+            <div class="main-end-icons">
+              <div class="end-icons">
+                ▶
+              </div>
+              <div class="end-icons">
+                🎮
+              </div>
+              <div class="end-icons">
+                ♟️
+              </div>
+              
+            </div>
+        <p class="finishing">
+          ⓒ 2026 Chess Openings Academy.All right reserved.
+          
+        </p>
+            
+          
+          </div>
+
+      
+        
+      
+    </main>
+  </body>
+</html>
+

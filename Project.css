@@ -1,0 +1,644 @@
+ /* This are the style properties of projecthub */
+
+div{ /* The font family use throughout the body */
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+}
+
+/* Side-bar */ 
+
+.side-bar{
+background-color: black;
+position: fixed; /* Fixed to the screen unmovable */
+left: 0;
+bottom: 0;
+top: 0;
+width: 210px;
+padding: 15px;
+}
+
+.side-bar-div-1{
+   width: 87%;
+    position: absolute;
+    display: flex;
+    flex-direction: row;
+    column-gap: 12px;
+ align-items: center;
+}
+
+.side-bar-div-2{
+display: flex;
+flex-direction: column;
+row-gap: 0;
+}
+
+.box-s{
+    width: 42px;
+    height: 42px;
+    background-color: rgb(249 115 22);
+    color: white;
+    display: flex;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    justify-content: center;
+    align-items: center;
+   
+}
+
+.stirrups{
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 0;
+}
+
+.projecthub{
+    color:  rgb(148 163 184);
+    font-size: 13px;
+  line-height: -0px;
+}
+
+/* All svg's */
+svg{
+    display: block;
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: #e5e7eb;
+    color: #e5e7eb;
+    position: relative;
+    top: 1px;
+    left: 8px;
+    
+}
+
+.side-bar-div-3{
+    background-color: rgb(249 115 22);
+    color: rgb(148 163 184);
+      width: 100%;
+      position: relative;
+    top: 95px;
+     display: flex;
+    flex-direction: row;
+    column-gap: 20px;
+ align-items: center;
+ height: 7%;
+ border-radius: 11px;
+ border: none;
+}
+
+.Dashboard,.project,.cost-control,.Schedule,.materials,.site-reports,.Valuations,.teams{
+    font-size: 17px;  /* I actually would have just use one class here but it skip my mind and laziness says it okay like that */
+    font-weight: 400; /* It easy for identification of all buttons in side bar */
+    color: white;
+}
+
+.side-bar-div-4{
+     background-color: black;
+      width: 100%;
+      position: relative;
+    top: 100px;
+     display: flex;
+    flex-direction: row;
+    column-gap: 20px;
+ align-items: center;
+ height: 7%;
+ border-radius: 11px;
+ border: none;
+}
+
+.side-bar-div-5{
+     background-color: black;
+      width: 100%;
+      position: relative;
+    top: 105px;
+     display: flex;
+    flex-direction: row;
+    column-gap: 20px;
+ align-items: center;
+ height: 7%;
+ border-radius: 11px;
+ border: none;
+}
+
+.side-bar-div-6{
+      background-color: black;
+      width: 100%;
+      position: relative;
+    top: 110px;
+     display: flex;
+    flex-direction: row;
+    column-gap: 20px;
+ align-items: center;
+ height: 7%;
+ border-radius: 11px;
+ border: none;
+}
+
+.side-bar-div-7{
+       background-color: black;
+      width: 100%;
+      position: relative;
+    top: 115px;
+     display: flex;
+    flex-direction: row;
+    column-gap: 20px;
+ align-items: center;
+ height: 7%;
+ border-radius: 11px;
+ border: none;
+}
+
+.side-bar-div-8{
+        background-color: black;
+      width: 100%;
+      position: relative;
+    top: 120px;
+     display: flex;
+    flex-direction: row;
+    column-gap: 20px;
+ align-items: center;
+ height: 7%;
+ border-radius: 11px;
+ border: none;
+}
+
+.side-bar-div-9{
+       background-color: black;
+      width: 100%;
+      position: relative;
+    top: 125px;
+     display: flex;
+    flex-direction: row;
+    column-gap: 20px;
+ align-items: center;
+ height: 7%;
+ border-radius: 11px;
+ border: none;
+}
+
+.side-bar-div-10{
+     background-color: black;
+      width: 100%;
+      position: relative;
+    top: 130px;
+     display: flex;
+    flex-direction: row;
+    column-gap: 20px;
+ align-items: center;
+ height: 7%;
+ border-radius: 11px;
+ border: none;
+}
+
+/* All the properties when hover on the side-bar buttons */
+
+.side-bar-div-3:hover{
+    --tw-bg-opacity: 1;
+    cursor: pointer;
+}
+
+.side-bar-div-4:hover{
+    --tw-bg-opacity: 1;
+    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+    cursor: pointer;
+}
+
+.side-bar-div-4:hover{
+    --tw-bg-opacity: 1;
+    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+    cursor: pointer;
+}
+
+.side-bar-div-5:hover{
+    --tw-bg-opacity: 1;
+    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+    cursor: pointer;
+}
+
+.side-bar-div-6:hover{
+    --tw-bg-opacity: 1;
+    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+    cursor: pointer;
+}
+
+.side-bar-div-7:hover{
+    --tw-bg-opacity: 1;
+    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+    cursor: pointer;
+}
+
+.side-bar-div-8:hover{
+    --tw-bg-opacity: 1;
+    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+    cursor: pointer;
+}
+
+.side-bar-div-9:hover{
+    --tw-bg-opacity: 1;
+    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+    cursor: pointer;
+}
+
+.side-bar-div-10:hover{
+    --tw-bg-opacity: 1;
+    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+    cursor: pointer;
+}
+
+.side-bar-bottom{
+    color:  rgb(148 163 184);
+    font-size: 13px;
+    position: absolute;
+    bottom: 0;
+}
+
+/* Heading */
+.Heading-stirrups{
+    color: rgb(148 163 184);
+    font-size: 15px;
+}
+
+.heading-dashboard{
+    font-weight: bold;
+    color: black;
+    font-size: 30px; /* The size of the dashboard heading */
+    line-height: 0;
+}
+
+.heading-new-project{ /* The orange button heading containing new project */
+    background-color: rgb(249 115 22);
+    font-size: 14px;
+    width: 130px;
+    border: none;
+    border-radius: 10px;
+    height: 45px;
+    color: white;
+}
+
+.first-div-line{ /* The heading containing the dashboard and button new project */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* The body after the side-bar */
+
+.Main-body{
+    margin-left: 232px;
+    padding: 15px;
+     background-color: rgb(241 245 249);
+     height: 100%;
+     margin-top: 0;
+     line-height: 0;
+     display: flex;
+     flex-direction: column;
+     gap: 20px;
+}
+
+.Main-body-2{
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+
+.cross{ /* Not sure where this class belongs to */
+    margin-right: 30px;
+}
+
+/* Div's in the body 1-4 small card*/
+.div-body-1{
+    background-color: white;
+    height: 85px;
+    width: 275px;
+    border-radius: 12px;
+    padding-left: 10px;
+    padding-top: 8px;
+}
+
+.div-body-general-bold{ /* The bold wordings in all small card div */
+    font-weight: bold;
+    font-size: 21px;
+    line-height: 0; 
+}
+
+.div-body-general-1{ /* The non bold wordings in all small card div */
+    color: rgb(148 163 184);
+    font-size: 15px;
+}
+
+.Div-grid{ /* The grid containing all the small card div */
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* Second line big div */
+.second-div-big{ /* The div containing all the big card div's */
+    background-color: white;
+    display: grid;
+    width: 800px;
+    border-radius: 8px;
+    gap: 15px;
+    padding: 15px;
+}
+
+.second-div-big-project-portfolio{
+    color: black;
+    font-weight: 400;
+    font-size: 15px;
+}
+
+.second-div-big-live-management{
+    font-size: 12px;
+    color: rgb(148 163 184);
+}
+
+.line-flex{ /* The div/line containing the live management and project portfolio wordings */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* All the div's in the second big div */
+.second-div-big-1{
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.first-line{
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.second-line{
+    color: rgb(148 163 184);
+    font-size: 14px;
+    font-weight: 100;
+    line-height: 14px;
+}
+
+.third-line{
+    color: rgb(148 163 184);
+    font-size: 12px;
+}
+
+.green-circle{
+    background-color: rgb(209 250 229);
+    border-radius: 12px;
+    height: 30px;
+    width: 70px;
+    padding-left: 4px;
+    line-heght: 25px;
+}
+
+.green-circle-word{
+    font-size: 12px;
+}
+
+.right-big-1{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.left-big-1{
+     display: flex;
+    flex-direction: column;
+    align-items: start;
+    width: 500px;
+}
+
+.box-1{ /* The first big card div */
+    border: 1px solid #e5e7eb;
+    width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.update{
+    font-size: 12px;
+}
+
+.box-2{
+     border: 1px solid red;
+    width: 60px;
+    color: red;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.box-1-2{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+/* The progressive lines */
+
+.progressive-line{
+   background: rgb(241 245 249);
+   width: 100%; /* For the length of all progressive bar */
+   height: 10px;
+   border-radius: 5px;
+   margin-top: 10px;
+}
+
+.progressive-fill{
+width: 58%; /* Adjustable for the progress */
+height: 10px;
+background-color: rgb(249 115 22);
+border-radius: 5px;
+}
+
+.progressive-fill-2{
+width: 50%; /* Adjustable for the progress */
+height: 10px;
+background-color: rgb(249 115 22);
+border-radius: 5px;
+}
+
+.progressive-fill-3{
+width: 91%; /* Adjustable for the progress */
+height: 10px;
+background-color: rgb(249 115 22);
+border-radius: 5px;
+}
+
+
+.red-circle{
+  background-color: rgb(254 226 226);
+    border-radius: 12px;
+    height: 30px;
+    width: 70px;
+    padding-left: 4px;
+    line-heght: 25px;
+}
+
+/* Smallest div 3rd mini div */
+.mini-div-1{ /* The side orange underline */
+background-color: white;
+height: 30px;
+border-left: 3.5px solid rgb(249 115 22);
+padding: 5px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+gap: 0;
+}
+
+/* The lines of all row of wordings beside the orange line */
+.mini-div-1-line-1{
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.mini-div-1-line-2{
+color: rgb(148 163 184);
+font-size: 11px;
+}
+ /* The mini div properties/body */
+.mini-div{
+    background-color: white;
+    padding: 20px;
+    min-width: 320px;
+    border-radius: 12px;
+    display: flex;
+flex-direction: column;
+justify-content: start;
+gap: 20px;
+height: 500px;
+}
+
+.mini-div-heading{ /* The heading in the mini div */
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+
+@media (max-width: 1200px) {
+    .Main-body-2 {
+        gap: 16px;
+    }
+
+    .second-div-big-1 {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+
+     .third-line{
+        font-size: 10px;
+        line-height: 1.4;
+    }
+}
+
+
+@media (max-width: 900px) {
+    .side-bar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .side-bar-div-1 {
+        position: static;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .side-bar-div-3, .side-bar-div-4, .side-bar-div-5,
+    .side-bar-div-6, .side-bar-div-7, .side-bar-div-8,
+    .side-bar-div-9, .side-bar-div-10 {
+        position: static;
+        top: auto;
+        width: auto;
+        height: auto;
+        min-height: 40px;
+        flex: 1 1 125px;
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .Dashboard, .project, .cost-control, .Schedule, .materials,
+    .site-reports, .Valuations, .teams {
+        font-size: 13px;
+    }
+
+    svg {
+        left: 0;
+        flex-shrink: 0;
+    }
+
+    .side-bar-bottom {
+        display: none;
+    }
+
+    .Main-body {
+        margin-left: 0;
+        padding: 12px;
+        width: 100%;
+    }
+
+    .heading-dashboard {
+        font-size: 25px;
+        line-height: 1.2;
+    }
+
+    .heading-new-project {
+        width: auto;
+        min-width: 115px;
+        padding: 0 10px;
+    }
+
+    .div-body-1 {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .second-div-big {
+        padding: 10px;
+    }
+
+    .second-div-big-1 {
+        padding: 10px;
+    }
+
+
+    .right-big-1 {
+        gap: 6px;
+    }
+
+    .progressive-line{
+        width: 100%;
+    }
+
+    .second-div-big-1{
+        min-width: 300px;
+    }
+
+    .third-line{
+        font-size: 10px;
+        line-height: 1.4;
+    }
+}

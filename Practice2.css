@@ -1,0 +1,28 @@
+div{
+    width: 150px;
+    height: 150px;
+    margin: 5px;
+}
+
+body{
+       background: linear-gradient(red,green);
+}
+
+.one{
+    background: linear-gradient(blue,white,blue);
+    transform: translateX(400px);
+}
+
+.two{
+   background: linear-gradient(to top, gold,purple);
+transform: translateX(200px);
+}
+
+.three{
+   background: linear-gradient(315deg, red,blue,yellow);
+}
+
+.four{
+   background: linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.9));
+   transform: translateX(200px);
+}
