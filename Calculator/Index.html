@@ -9,29 +9,76 @@
         box-sizing: border-box;
       }
 
+      :root {
+        color-scheme: dark;
+        --page-background: radial-gradient(
+          ellipse at top,
+          #202020 0,
+          #0d0d0d 48%,
+          #000 100%
+        );
+        --page-text: #fff;
+        --card-background: linear-gradient(
+          155deg,
+          #1b1b1b,
+          #101010 60%,
+          #151515
+        );
+        --card-border: #282828;
+        --key-background: #333;
+        --key-text: #fff;
+        --utility-background: #555;
+        --muted-text: #aaa;
+        --history-divider: #303030;
+        --history-heading: #ddd;
+        --history-empty: #777;
+        --key-hover: #4a4a4a;
+        --focus-outline: #fff;
+      }
+
+      body[data-theme="light"] {
+        color-scheme: light;
+        --page-background: radial-gradient(
+          ellipse at top,
+          #fff 0,
+          #f0f2f5 52%,
+          #e4e7ec 100%
+        );
+        --page-text: #20242a;
+        --card-background: linear-gradient(155deg, #fff, #f8f9fb 60%, #f1f3f6);
+        --card-border: #d7dce3;
+        --key-background: #e2e6ec;
+        --key-text: #20242a;
+        --utility-background: #cbd1d9;
+        --muted-text: #626a75;
+        --history-divider: #d8dde4;
+        --history-heading: #353b44;
+        --history-empty: #707782;
+        --key-hover: #d2d8e0;
+        --focus-outline: #20242a;
+      }
+
       body {
         display: grid;
         min-height: 100vh;
         margin: 0;
         padding: 16px 0;
         place-items: center;
-        background: radial-gradient(
-          ellipse at top,
-          #202020 0,
-          #0d0d0d 48%,
-          #000 100%
-        );
-        color: #fff;
+        background: var(--page-background);
+        color: var(--page-text);
         font-family: Arial, sans-serif;
+        transition:
+          background 220ms ease,
+          color 220ms ease;
       }
 
       .calculator {
         width: min(386px, calc(100vw - 24px));
         margin: 20px auto;
         padding: clamp(14px, 4vw, 20px);
-        border: 1px solid #282828;
+        border: 1px solid var(--card-border);
         border-radius: 24px;
-        background: linear-gradient(155deg, #1b1b1b, #101010 60%, #151515);
+        background: var(--card-background);
         box-shadow:
           0 20px 50px rgb(0 0 0 / 55%),
           inset 0 1px 0 rgb(255 255 255 / 5%);
@@ -59,7 +106,7 @@
         min-height: 20px;
         margin: 0;
         overflow-x: auto;
-        color: #aaa;
+        color: var(--muted-text);
         font-size: 15px;
         text-align: right;
         white-space: nowrap;
@@ -67,14 +114,40 @@
 
       .keyboard-hint {
         margin: 0 0 12px;
-        color: #aaa;
+        color: var(--muted-text);
         font-size: 12px;
         text-align: center;
       }
 
       .clear-button {
-        background: #555;
+        background: var(--utility-background);
         font-size: clamp(16px, 5vw, 22px);
+      }
+
+      .calculator-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .calculator-header h1 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      .theme-toggle {
+        width: auto;
+        aspect-ratio: auto;
+        padding: 8px 12px;
+        border-radius: 14px;
+        background: var(--key-background);
+        color: var(--key-text);
+        font-size: 12px;
+        box-shadow: none;
       }
 
       .utility-buttons {
@@ -96,8 +169,8 @@
         padding: 0;
         border: 0;
         border-radius: 50%;
-        background: #333;
-        color: #fff;
+        background: var(--key-background);
+        color: var(--key-text);
         font: inherit;
         font-size: clamp(24px, 8vw, 32px);
         cursor: pointer;
@@ -132,7 +205,7 @@
       .history {
         margin-top: 20px;
         padding-top: 14px;
-        border-top: 1px solid #303030;
+        border-top: 1px solid var(--history-divider);
       }
 
       .history-header {
@@ -145,7 +218,7 @@
 
       .history-header h2 {
         margin: 0;
-        color: #ddd;
+        color: var(--history-heading);
         font-size: 14px;
         font-weight: 600;
       }
@@ -156,7 +229,7 @@
         padding: 6px 10px;
         border-radius: 12px;
         background: transparent;
-        color: #aaa;
+        color: var(--muted-text);
         font-size: 12px;
         box-shadow: none;
       }
@@ -165,7 +238,7 @@
         max-height: 112px;
         overflow-y: auto;
         margin: 0;
-        color: #ccc;
+        color: var(--page-text);
         font-size: 13px;
         line-height: 1.7;
         text-align: right;
@@ -174,18 +247,40 @@
 
       .history-empty {
         margin: 0;
-        color: #777;
+        color: var(--history-empty);
         font-size: 13px;
         text-align: right;
       }
 
+      .storage-status {
+        margin: 8px 0 0;
+        color: #ff7777;
+        font-size: 12px;
+        text-align: center;
+      }
+
       @media (hover: hover) {
         button:not(.operator-button):hover {
-          background: #4a4a4a;
+          background: var(--key-hover);
+          transform: translateY(-1px);
+          box-shadow: 0 7px 14px rgb(0 0 0 / 22%);
         }
 
         .operator-button:hover {
           background: #ffb340;
+          transform: translateY(-1px);
+          box-shadow: 0 7px 14px rgb(0 0 0 / 22%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
         }
       }
 
@@ -206,6 +301,17 @@
   </head>
   <body>
     <main class="calculator" aria-label="Calculator">
+      <header class="calculator-header">
+        <h1>Calculator</h1>
+        <button
+          class="theme-toggle"
+          type="button"
+          data-action="toggle-theme"
+          aria-pressed="false"
+        >
+          Light mode
+        </button>
+      </header>
       <p class="expression" aria-live="polite"></p>
       <p class="result" aria-live="polite" aria-atomic="true">0</p>
       <p class="keyboard-hint">
@@ -307,6 +413,7 @@
           aria-relevant="additions removals"
         ></div>
         <p class="history-empty">No calculations yet.</p>
+        <p class="storage-status" role="status" aria-live="polite" hidden></p>
       </section>
     </main>
 
@@ -316,15 +423,117 @@
       const calculatorElement = document.querySelector(".calculator");
       const historyListElement = document.querySelector(".history-list");
       const historyEmptyElement = document.querySelector(".history-empty");
+      const storageStatusElement = document.querySelector(".storage-status");
+      const themeButtonElement = document.querySelector(".theme-toggle");
       const operatorButtons = document.querySelectorAll("[data-operator]");
 
-      const historyItems = [];
       const maximumHistoryItems = 8;
+      const historyStorageKey = "calculator-history-v1";
+      const themeStorageKey = "calculator-theme-v1";
+      let historyItems = loadHistory();
       let displayValue = "0";
       let operator = null;
       let waitingForSecondOperand = false;
       let expressionValue = "";
       let hasError = false;
+
+      function showStorageStatus(message) {
+        storageStatusElement.textContent = message;
+        storageStatusElement.hidden = false;
+      }
+
+      function handleStorageException(error) {
+        if (
+          error instanceof DOMException &&
+          ["SecurityError", "QuotaExceededError"].includes(error.name)
+        ) {
+          showStorageStatus(
+            "Browser storage is unavailable; history and theme changes may not persist.",
+          );
+          return;
+        }
+        throw error;
+      }
+
+      function loadHistory() {
+        let savedHistory;
+        try {
+          savedHistory = window.localStorage.getItem(historyStorageKey);
+        } catch (error) {
+          handleStorageException(error);
+          return [];
+        }
+
+        if (savedHistory === null) {
+          return [];
+        }
+
+        try {
+          const parsedHistory = JSON.parse(savedHistory);
+          if (
+            !Array.isArray(parsedHistory) ||
+            !parsedHistory.every((entry) => typeof entry === "string")
+          ) {
+            showStorageStatus("Saved history is invalid and was ignored.");
+            return [];
+          }
+          return parsedHistory.slice(0, maximumHistoryItems);
+        } catch (error) {
+          if (error instanceof SyntaxError) {
+            showStorageStatus("Saved history is invalid and was ignored.");
+            return [];
+          }
+          throw error;
+        }
+      }
+
+      function saveHistory() {
+        try {
+          window.localStorage.setItem(
+            historyStorageKey,
+            JSON.stringify(historyItems),
+          );
+        } catch (error) {
+          handleStorageException(error);
+        }
+      }
+
+      function loadTheme() {
+        try {
+          const savedTheme = window.localStorage.getItem(themeStorageKey);
+          if (savedTheme === null || savedTheme === "dark") {
+            return "dark";
+          }
+          if (savedTheme === "light") {
+            return "light";
+          }
+          showStorageStatus("Saved theme is invalid; using dark mode.");
+        } catch (error) {
+          handleStorageException(error);
+        }
+        return "dark";
+      }
+
+      function setTheme(theme) {
+        document.body.dataset.theme = theme;
+        themeButtonElement.textContent =
+          theme === "dark" ? "Light mode" : "Dark mode";
+        themeButtonElement.setAttribute(
+          "aria-pressed",
+          String(theme === "light"),
+        );
+      }
+
+      function toggleTheme() {
+        const nextTheme =
+          document.body.dataset.theme === "dark" ? "light" : "dark";
+        setTheme(nextTheme);
+        try {
+          window.localStorage.setItem(themeStorageKey, nextTheme);
+        } catch (error) {
+          handleStorageException(error);
+        }
+      }
 
       function updateDisplay() {
         resultElement.textContent = displayValue;
@@ -634,6 +843,7 @@
           maximumHistoryItems,
         );
         updateHistory();
+        saveHistory();
         expressionValue += " =";
         operator = null;
         waitingForSecondOperand = true;
@@ -654,6 +864,7 @@
       function clearHistory() {
         historyItems.length = 0;
         updateHistory();
+        saveHistory();
       }
 
       function removeLastDisplayedCharacter() {
@@ -717,6 +928,8 @@
           toggleSign();
         } else if (button.dataset.action === "clear-history") {
           clearHistory();
+        } else if (button.dataset.action === "toggle-theme") {
+          toggleTheme();
         }
       }
 
@@ -727,6 +940,14 @@
           event.metaKey ||
           event.target.isContentEditable ||
           ["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName)
+        ) {
+          return;
+        }
+
+        if (
+          event.key === "Enter" &&
+          event.target.closest &&
+          event.target.closest("button")
         ) {
           return;
         }
@@ -759,6 +980,8 @@
 
       calculatorElement.addEventListener("click", handleButtonClick);
       document.addEventListener("keydown", handleKeyboardInput);
+      setTheme(loadTheme());
+      updateHistory();
     </script>
   </body>
 </html>
