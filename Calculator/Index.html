@@ -13,15 +13,28 @@
         display: grid;
         min-height: 100vh;
         margin: 0;
+        padding: 16px 0;
         place-items: center;
-        background: #000;
+        background: radial-gradient(
+          ellipse at top,
+          #202020 0,
+          #0d0d0d 48%,
+          #000 100%
+        );
         color: #fff;
         font-family: Arial, sans-serif;
       }
 
       .calculator {
-        width: min(338px, calc(100vw - 32px));
+        width: min(386px, calc(100vw - 24px));
         margin: 20px auto;
+        padding: clamp(14px, 4vw, 20px);
+        border: 1px solid #282828;
+        border-radius: 24px;
+        background: linear-gradient(155deg, #1b1b1b, #101010 60%, #151515);
+        box-shadow:
+          0 20px 50px rgb(0 0 0 / 55%),
+          inset 0 1px 0 rgb(255 255 255 / 5%);
       }
 
       .result {
@@ -60,15 +73,15 @@
       }
 
       .clear-button {
-        display: block;
-        width: auto;
-        min-width: 72px;
-        aspect-ratio: auto;
-        margin: 0 0 12px auto;
-        padding: 8px 14px;
-        border-radius: 20px;
-        background: #333;
-        font-size: 15px;
+        background: #555;
+        font-size: clamp(16px, 5vw, 22px);
+      }
+
+      .utility-buttons {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(8px, 3vw, 12px);
+        margin-bottom: 12px;
       }
 
       .buttons {
@@ -91,7 +104,9 @@
         touch-action: manipulation;
         transition:
           background-color 120ms ease,
+          box-shadow 120ms ease,
           transform 100ms ease;
+        box-shadow: 0 4px 10px rgb(0 0 0 / 25%);
       }
 
       .operator-button {
@@ -104,12 +119,64 @@
       }
 
       button:active {
-        transform: scale(0.94);
+        transform: translateY(1px) scale(0.95);
+        box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
       }
 
       button:focus-visible {
-        outline: 2px solid #fff;
+        outline: 3px solid #fff;
         outline-offset: 3px;
+        box-shadow: 0 0 0 6px rgb(255 159 10 / 35%);
+      }
+
+      .history {
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid #303030;
+      }
+
+      .history-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .history-header h2 {
+        margin: 0;
+        color: #ddd;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .history-clear {
+        width: auto;
+        aspect-ratio: auto;
+        padding: 6px 10px;
+        border-radius: 12px;
+        background: transparent;
+        color: #aaa;
+        font-size: 12px;
+        box-shadow: none;
+      }
+
+      .history-list {
+        max-height: 112px;
+        overflow-y: auto;
+        margin: 0;
+        color: #ccc;
+        font-size: 13px;
+        line-height: 1.7;
+        text-align: right;
+        white-space: pre-line;
+      }
+
+      .history-empty {
+        margin: 0;
+        color: #777;
+        font-size: 13px;
+        text-align: right;
       }
 
       @media (hover: hover) {
@@ -142,11 +209,31 @@
       <p class="expression" aria-live="polite"></p>
       <p class="result" aria-live="polite" aria-atomic="true">0</p>
       <p class="keyboard-hint">
-        Keyboard: numbers, + − × ÷, Enter, Backspace, Esc
+        Keyboard: numbers, + − × ÷, %, F9, Enter, Backspace, Esc
       </p>
-      <button class="clear-button" type="button" data-action="clear">
-        Clear
-      </button>
+      <div class="utility-buttons">
+        <button
+          class="clear-button"
+          type="button"
+          data-action="clear"
+          aria-label="Clear calculator"
+        >
+          AC
+        </button>
+        <button type="button" data-action="sign" aria-label="Toggle sign">
+          ±
+        </button>
+        <button type="button" data-action="percent" aria-label="Percent">
+          %
+        </button>
+        <button
+          type="button"
+          data-action="backspace"
+          aria-label="Delete last digit"
+        >
+          ⌫
+        </button>
+      </div>
       <div class="buttons">
         <button type="button" data-digit="1">1</button>
         <button type="button" data-digit="2">2</button>
@@ -201,14 +288,38 @@
           /
         </button>
       </div>
+      <section class="history" aria-labelledby="history-heading">
+        <div class="history-header">
+          <h2 id="history-heading">History</h2>
+          <button
+            class="history-clear"
+            type="button"
+            data-action="clear-history"
+          >
+            Clear history
+          </button>
+        </div>
+        <div
+          class="history-list"
+          role="log"
+          aria-label="Previous calculations"
+          aria-live="polite"
+          aria-relevant="additions removals"
+        ></div>
+        <p class="history-empty">No calculations yet.</p>
+      </section>
     </main>
 
     <script>
       const resultElement = document.querySelector(".result");
       const expressionElement = document.querySelector(".expression");
       const calculatorElement = document.querySelector(".calculator");
+      const historyListElement = document.querySelector(".history-list");
+      const historyEmptyElement = document.querySelector(".history-empty");
       const operatorButtons = document.querySelectorAll("[data-operator]");
 
+      const historyItems = [];
+      const maximumHistoryItems = 8;
       let displayValue = "0";
       let operator = null;
       let waitingForSecondOperand = false;
@@ -242,6 +353,11 @@
       function formatResult(value) {
         const roundedValue = Number(value.toPrecision(12));
         return String(Object.is(roundedValue, -0) ? 0 : roundedValue);
+      }
+
+      function updateHistory() {
+        historyListElement.textContent = historyItems.join("\n");
+        historyEmptyElement.hidden = historyItems.length > 0;
       }
 
       function inputDigit(digit) {
@@ -334,7 +450,13 @@
 
         while (index < tokens.length) {
           const currentOperator = tokens[index];
-          const rightToken = tokens[index + 1];
+          index += 1;
+          let rightSign = 1;
+          if (tokens[index] === "-" || tokens[index] === "+") {
+            rightSign = tokens[index] === "-" ? -1 : 1;
+            index += 1;
+          }
+          const rightToken = tokens[index];
           const rightValue = Number(rightToken);
           if (
             !["+", "-", "*", "/"].includes(currentOperator) ||
@@ -343,27 +465,120 @@
           ) {
             return { value: null, error: "Calculation error" };
           }
+          const signedRightValue = rightSign * rightValue;
 
           if (currentOperator === "*" || currentOperator === "/") {
             const leftValue = values.pop();
-            if (currentOperator === "/" && rightValue === 0) {
+            if (currentOperator === "/" && signedRightValue === 0) {
               return { value: null, error: "Cannot divide by zero" };
             }
-            const result = calculate(leftValue, rightValue, currentOperator);
+            const result = calculate(
+              leftValue,
+              signedRightValue,
+              currentOperator,
+            );
             if (result === null || !Number.isFinite(result)) {
               return { value: null, error: "Calculation error" };
             }
             values.push(result);
           } else {
-            values.push(currentOperator === "+" ? rightValue : -rightValue);
+            values.push(
+              currentOperator === "+" ? signedRightValue : -signedRightValue,
+            );
           }
-          index += 2;
+          index += 1;
         }
 
         const result = values.reduce((total, value) => total + value, 0);
         return Number.isFinite(result)
           ? { value: result, error: null }
           : { value: null, error: "Calculation error" };
+      }
+
+      function applyPercent() {
+        if (hasError || (waitingForSecondOperand && operator)) {
+          return;
+        }
+
+        if (waitingForSecondOperand) {
+          expressionValue = displayValue;
+          waitingForSecondOperand = false;
+        }
+
+        const currentValue = Number(displayValue);
+        if (!Number.isFinite(currentValue)) {
+          showError();
+          return;
+        }
+
+        let percentValue = currentValue / 100;
+        if (operator === "+" || operator === "-") {
+          const suffix = ` ${operator} ${displayValue}`;
+          if (!expressionValue.endsWith(suffix)) {
+            showError();
+            return;
+          }
+          const prefix = expressionValue.slice(0, -suffix.length);
+          const base = evaluateExpression(prefix);
+          if (base.error) {
+            showError(base.error);
+            return;
+          }
+          percentValue = (base.value * currentValue) / 100;
+        }
+
+        if (!Number.isFinite(percentValue)) {
+          showError();
+          return;
+        }
+
+        const previousValue = displayValue;
+        displayValue = formatResult(percentValue);
+        if (operator) {
+          const suffix = ` ${operator} ${previousValue}`;
+          expressionValue =
+            expressionValue.slice(0, -suffix.length) +
+            ` ${operator} ${displayValue}`;
+        } else {
+          expressionValue = displayValue;
+        }
+        updateDisplay();
+      }
+
+      function toggleSign() {
+        if (hasError || (waitingForSecondOperand && operator)) {
+          return;
+        }
+
+        const currentValue = Number(displayValue);
+        if (!Number.isFinite(currentValue)) {
+          showError();
+          return;
+        }
+        if (currentValue === 0) {
+          return;
+        }
+
+        if (waitingForSecondOperand) {
+          expressionValue = displayValue;
+          waitingForSecondOperand = false;
+        }
+
+        const previousValue = displayValue;
+        displayValue = formatResult(-currentValue);
+        if (operator) {
+          const suffix = ` ${operator} ${previousValue}`;
+          if (!expressionValue.endsWith(suffix)) {
+            showError();
+            return;
+          }
+          expressionValue =
+            expressionValue.slice(0, -suffix.length) +
+            ` ${operator} ${displayValue}`;
+        } else {
+          expressionValue = displayValue;
+        }
+        updateDisplay();
       }
 
       function handleOperator(nextOperator) {
@@ -413,6 +628,12 @@
         }
 
         displayValue = formatResult(evaluation.value);
+        historyItems.unshift(`${expressionValue} = ${displayValue}`);
+        historyItems.length = Math.min(
+          historyItems.length,
+          maximumHistoryItems,
+        );
+        updateHistory();
         expressionValue += " =";
         operator = null;
         waitingForSecondOperand = true;
@@ -430,6 +651,22 @@
         updateDisplay();
       }
 
+      function clearHistory() {
+        historyItems.length = 0;
+        updateHistory();
+      }
+
+      function removeLastDisplayedCharacter() {
+        if (
+          displayValue.includes("e") ||
+          displayValue.length <= 1 ||
+          (displayValue.length === 2 && displayValue.startsWith("-"))
+        ) {
+          return "0";
+        }
+        return displayValue.slice(0, -1);
+      }
+
       function deleteLastCharacter() {
         if (hasError) {
           clearCalculator();
@@ -441,20 +678,12 @@
             expressionValue = expressionValue.replace(/ [+\-*/]$/, "");
             operator = null;
           } else {
-            displayValue =
-              displayValue.length <= 1 ||
-              (displayValue.length === 2 && displayValue.startsWith("-"))
-                ? "0"
-                : displayValue.slice(0, -1);
+            displayValue = removeLastDisplayedCharacter();
             expressionValue = displayValue;
           }
           waitingForSecondOperand = false;
         } else {
-          displayValue =
-            displayValue.length <= 1 ||
-            (displayValue.length === 2 && displayValue.startsWith("-"))
-              ? "0"
-              : displayValue.slice(0, -1);
+          displayValue = removeLastDisplayedCharacter();
           expressionValue = expressionValue.slice(0, -1);
           if (!expressionValue) {
             expressionValue = displayValue;
@@ -480,6 +709,14 @@
           handleEquals();
         } else if (button.dataset.action === "clear") {
           clearCalculator();
+        } else if (button.dataset.action === "backspace") {
+          deleteLastCharacter();
+        } else if (button.dataset.action === "percent") {
+          applyPercent();
+        } else if (button.dataset.action === "sign") {
+          toggleSign();
+        } else if (button.dataset.action === "clear-history") {
+          clearHistory();
         }
       }
 
@@ -499,6 +736,10 @@
           inputDigit(key);
         } else if (key === "." || key === ",") {
           inputDecimal();
+        } else if (key === "%") {
+          applyPercent();
+        } else if (key === "F9") {
+          toggleSign();
         } else if (["+", "-", "*", "/", "×", "÷"].includes(key)) {
           handleOperator(key === "×" ? "*" : key === "÷" ? "/" : key);
         } else if (key.toLowerCase() === "x") {
