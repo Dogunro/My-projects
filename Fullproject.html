@@ -1,1013 +1,1074 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ProjectHub</title>
 
     <style>
-  /* This are the style properties of projecthub */
+      /* This are the style properties of projecthub */
 
-div{ /* The font family use throughout the body */
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
-}
+      * {
+        box-sizing: border-box;
+      }
 
-/* Side-bar */ 
+      body {
+        margin: 0;
+      }
 
-.side-bar{
-background-color: black;
-position: fixed; /* Fixed to the screen unmovable */
-left: 0;
-bottom: 0;
-top: 0;
-width: 210px;
-padding: 15px;
-}
+      div {
+        /* The font family use throughout the body */
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          Segoe UI,
+          sans-serif;
+      }
 
-.side-bar-div-1{
-   width: 87%;
-    position: absolute;
-    display: flex;
-    flex-direction: row;
-    column-gap: 12px;
- align-items: center;
-}
+      /* Side-bar */
 
-.side-bar-div-2{
-display: flex;
-flex-direction: column;
-row-gap: 0;
-}
-
-.box-s{
-    width: 42px;
-    height: 42px;
-    background-color: rgb(249 115 22);
-    color: white;
-    display: flex;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    justify-content: center;
-    align-items: center;
-   
-}
-
-.stirrups{
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    line-height: 0;
-}
-
-.projecthub{
-    color:  rgb(148 163 184);
-    font-size: 13px;
-  line-height: -0px;
-}
-
-/* All svg's */
-svg{
-    display: block;
-    box-sizing: border-box;
-    border-width: 0;
-    border-style: solid;
-    border-color: #e5e7eb;
-    color: #e5e7eb;
-    position: relative;
-    top: 1px;
-    left: 8px;
-    
-}
-
-.side-bar-div-3{
-    background-color: rgb(249 115 22);
-    color: rgb(148 163 184);
-      width: 100%;
-      position: relative;
-    top: 95px;
-     display: flex;
-    flex-direction: row;
-    column-gap: 20px;
- align-items: center;
- height: 7%;
- border-radius: 11px;
- border: none;
-}
-
-.Dashboard,.project,.cost-control,.Schedule,.materials,.site-reports,.Valuations,.teams{
-    font-size: 17px;  /* I actually would have just use one class here but it skip my mind and laziness says it okay like that */
-    font-weight: 400; /* It easy for identification of all buttons in side bar */
-    color: white;
-}
-
-.side-bar-div-4{
-     background-color: black;
-      width: 100%;
-      position: relative;
-    top: 100px;
-     display: flex;
-    flex-direction: row;
-    column-gap: 20px;
- align-items: center;
- height: 7%;
- border-radius: 11px;
- border: none;
-}
-
-.side-bar-div-5{
-     background-color: black;
-      width: 100%;
-      position: relative;
-    top: 105px;
-     display: flex;
-    flex-direction: row;
-    column-gap: 20px;
- align-items: center;
- height: 7%;
- border-radius: 11px;
- border: none;
-}
-
-.side-bar-div-6{
-      background-color: black;
-      width: 100%;
-      position: relative;
-    top: 110px;
-     display: flex;
-    flex-direction: row;
-    column-gap: 20px;
- align-items: center;
- height: 7%;
- border-radius: 11px;
- border: none;
-}
-
-.side-bar-div-7{
-       background-color: black;
-      width: 100%;
-      position: relative;
-    top: 115px;
-     display: flex;
-    flex-direction: row;
-    column-gap: 20px;
- align-items: center;
- height: 7%;
- border-radius: 11px;
- border: none;
-}
-
-.side-bar-div-8{
+      .side-bar {
         background-color: black;
-      width: 100%;
-      position: relative;
-    top: 120px;
-     display: flex;
-    flex-direction: row;
-    column-gap: 20px;
- align-items: center;
- height: 7%;
- border-radius: 11px;
- border: none;
-}
-
-.side-bar-div-9{
-       background-color: black;
-      width: 100%;
-      position: relative;
-    top: 125px;
-     display: flex;
-    flex-direction: row;
-    column-gap: 20px;
- align-items: center;
- height: 7%;
- border-radius: 11px;
- border: none;
-}
-
-.side-bar-div-10{
-     background-color: black;
-      width: 100%;
-      position: relative;
-    top: 130px;
-     display: flex;
-    flex-direction: row;
-    column-gap: 20px;
- align-items: center;
- height: 7%;
- border-radius: 11px;
- border: none;
-}
-
-/* All the properties when hover on the side-bar buttons */
-
-.side-bar-div-3:hover{
-    --tw-bg-opacity: 1;
-    cursor: pointer;
-}
-
-.side-bar-div-4:hover{
-    --tw-bg-opacity: 1;
-    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
-    cursor: pointer;
-}
-
-.side-bar-div-4:hover{
-    --tw-bg-opacity: 1;
-    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
-    cursor: pointer;
-}
-
-.side-bar-div-5:hover{
-    --tw-bg-opacity: 1;
-    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
-    cursor: pointer;
-}
-
-.side-bar-div-6:hover{
-    --tw-bg-opacity: 1;
-    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
-    cursor: pointer;
-}
-
-.side-bar-div-7:hover{
-    --tw-bg-opacity: 1;
-    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
-    cursor: pointer;
-}
-
-.side-bar-div-8:hover{
-    --tw-bg-opacity: 1;
-    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
-    cursor: pointer;
-}
-
-.side-bar-div-9:hover{
-    --tw-bg-opacity: 1;
-    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
-    cursor: pointer;
-}
-
-.side-bar-div-10:hover{
-    --tw-bg-opacity: 1;
-    background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
-    cursor: pointer;
-}
-
-.side-bar-bottom{
-    color:  rgb(148 163 184);
-    font-size: 13px;
-    position: absolute;
-    bottom: 0;
-}
-
-/* Heading */
-.Heading-stirrups{
-    color: rgb(148 163 184);
-    font-size: 15px;
-}
-
-.heading-dashboard{
-    font-weight: bold;
-    color: black;
-    font-size: 30px; /* The size of the dashboard heading */
-    line-height: 0;
-}
-
-.heading-new-project{ /* The orange button heading containing new project */
-    background-color: rgb(249 115 22);
-    font-size: 14px;
-    width: 130px;
-    border: none;
-    border-radius: 10px;
-    height: 45px;
-    color: white;
-}
-
-.first-div-line{ /* The heading containing the dashboard and button new project */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* The body after the side-bar */
-
-.Main-body{
-    margin-left: 232px;
-    padding: 15px;
-     background-color: rgb(241 245 249);
-     height: 100%;
-     margin-top: 0;
-     line-height: 0;
-     display: flex;
-     flex-direction: column;
-     gap: 20px;
-}
-
-.Main-body-2{
-    display: flex;
-    flex-direction: row;
-    gap: 30px;
-    flex-wrap: wrap;
-}
-
-
-.cross{ /* Not sure where this class belongs to */
-    margin-right: 30px;
-}
-
-/* Div's in the body 1-4 small card*/
-.div-body-1{
-    background-color: white;
-    height: 85px;
-    width: 275px;
-    border-radius: 12px;
-    padding-left: 10px;
-    padding-top: 8px;
-}
-
-.div-body-general-bold{ /* The bold wordings in all small card div */
-    font-weight: bold;
-    font-size: 21px;
-    line-height: 0; 
-}
-
-.div-body-general-1{ /* The non bold wordings in all small card div */
-    color: rgb(148 163 184);
-    font-size: 15px;
-}
-
-.Div-grid{ /* The grid containing all the small card div */
-    display: flex;
-    flex-direction: row;
-    gap: 30px;
-    flex-wrap: wrap;
-}
-
-/* Second line big div */
-.second-div-big{ /* The div containing all the big card div's */
-    background-color: white;
-    display: grid;
-    width: 800px;
-    border-radius: 8px;
-    gap: 15px;
-    padding: 15px;
-}
-
-.second-div-big-project-portfolio{
-    color: black;
-    font-weight: 400;
-    font-size: 15px;
-}
-
-.second-div-big-live-management{
-    font-size: 12px;
-    color: rgb(148 163 184);
-}
-
-.line-flex{ /* The div/line containing the live management and project portfolio wordings */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* All the div's in the second big div */
-.second-div-big-1{
-    padding: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-}
-
-.first-line{
-    font-weight: bold;
-    font-size: 15px;
-}
-
-.second-line{
-    color: rgb(148 163 184);
-    font-size: 14px;
-    font-weight: 100;
-    line-height: 14px;
-}
-
-.third-line{
-    color: rgb(148 163 184);
-    font-size: 12px;
-}
-
-.green-circle{
-    background-color: rgb(209 250 229);
-    border-radius: 12px;
-    height: 30px;
-    width: 70px;
-    padding-left: 4px;
-    line-heght: 25px;
-}
-
-.green-circle-word{
-    font-size: 12px;
-}
-
-.right-big-1{
-    display: flex;
-    flex-direction: column;
-    align-items: end;
-    gap: 12px;
-    margin-bottom: 22px;
-}
-
-.left-big-1{
-     display: flex;
-    flex-direction: column;
-    align-items: start;
-    width: 500px;
-}
-
-.box-1{ /* The first big card div */
-    border: 1px solid #e5e7eb;
-    width: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 4px;
-}
-
-.update{
-    font-size: 12px;
-}
-
-.box-2{
-     border: 1px solid red;
-    width: 60px;
-    color: red;
-    background-color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 4px;
-}
-
-.box-1-2{
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-}
-
-/* The progressive lines */
-
-.progressive-line{
-   background: rgb(241 245 249);
-   width: 100%; /* For the length of all progressive bar */
-   height: 10px;
-   border-radius: 5px;
-   margin-top: 10px;
-}
-
-.progressive-fill{
-width: 58%; /* Adjustable for the progress */
-height: 10px;
-background-color: rgb(249 115 22);
-border-radius: 5px;
-}
-
-.progressive-fill-2{
-width: 50%; /* Adjustable for the progress */
-height: 10px;
-background-color: rgb(249 115 22);
-border-radius: 5px;
-}
-
-.progressive-fill-3{
-width: 91%; /* Adjustable for the progress */
-height: 10px;
-background-color: rgb(249 115 22);
-border-radius: 5px;
-}
-
-
-.red-circle{
-  background-color: rgb(254 226 226);
-    border-radius: 12px;
-    height: 30px;
-    width: 70px;
-    padding-left: 4px;
-    line-heght: 25px;
-}
-
-/* Smallest div 3rd mini div */
-.mini-div-1{ /* The side orange underline */
-background-color: white;
-height: 30px;
-border-left: 3.5px solid rgb(249 115 22);
-padding: 5px;
-display: flex;
-flex-direction: column;
-justify-content: center;
-gap: 0;
-}
-
-/* The lines of all row of wordings beside the orange line */
-.mini-div-1-line-1{
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.mini-div-1-line-2{
-color: rgb(148 163 184);
-font-size: 11px;
-}
- /* The mini div properties/body */
-.mini-div{
-    background-color: white;
-    padding: 20px;
-    min-width: 320px;
-    border-radius: 12px;
-    display: flex;
-flex-direction: column;
-justify-content: start;
-gap: 20px;
-height: 500px;
-}
-
-.mini-div-heading{ /* The heading in the mini div */
-    font-size: 16px;
-    font-weight: 500;
-    margin-bottom: 15px;
-}
-
-
-@media (max-width: 1200px) {
-    .Main-body-2 {
-        gap: 16px;
-    }
-
-    .second-div-big-1 {
-        align-items: flex-start;
-        gap: 14px;
-    }
-
-
-     .third-line{
-        font-size: 10px;
-        line-height: 1.4;
-    }
-}
-
-
-@media (max-width: 900px) {
-    .side-bar {
-        position: relative;
-        width: 100%;
-        height: auto;
-        padding: 12px;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px;
-    }
-
-    .side-bar-div-1 {
-        position: static;
-        width: 100%;
-        margin-bottom: 8px;
-    }
-
-    .side-bar-div-3, .side-bar-div-4, .side-bar-div-5,
-    .side-bar-div-6, .side-bar-div-7, .side-bar-div-8,
-    .side-bar-div-9, .side-bar-div-10 {
-        position: static;
-        top: auto;
-        width: auto;
-        height: auto;
-        min-height: 40px;
-        flex: 1 1 125px;
-        padding: 8px;
-        gap: 8px;
-    }
-
-    .Dashboard, .project, .cost-control, .Schedule, .materials,
-    .site-reports, .Valuations, .teams {
-        font-size: 13px;
-    }
-
-    svg {
+        position: fixed; /* Fixed to the screen unmovable */
         left: 0;
-        flex-shrink: 0;
-    }
+        bottom: 0;
+        top: 0;
+        width: 210px;
+        padding: 15px;
+      }
 
-    .side-bar-bottom {
-        display: none;
-    }
+      .side-bar-div-1 {
+        width: 87%;
+        position: absolute;
+        display: flex;
+        flex-direction: row;
+        column-gap: 12px;
+        align-items: center;
+      }
 
-    .Main-body {
-        margin-left: 0;
-        padding: 12px;
-        width: 100%;
-    }
+      .side-bar-div-2 {
+        display: flex;
+        flex-direction: column;
+        row-gap: 0;
+      }
 
-    .heading-dashboard {
-        font-size: 25px;
+      .box-s {
+        width: 42px;
+        height: 42px;
+        background-color: rgb(249 115 22);
+        color: white;
+        display: flex;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .stirrups {
+        color: white;
+        font-size: 17px;
+        font-weight: bold;
+        line-height: 0;
+      }
+
+      .projecthub {
+        color: rgb(148 163 184);
+        font-size: 13px;
         line-height: 1.2;
-    }
+      }
 
-    .heading-new-project {
-        width: auto;
-        min-width: 115px;
-        padding: 0 10px;
-    }
+      /* All svg's */
+      svg {
+        display: block;
+        box-sizing: border-box;
+        border-width: 0;
+        border-style: solid;
+        border-color: #e5e7eb;
+        color: #e5e7eb;
+        position: relative;
+        top: 1px;
+        left: 8px;
+      }
 
-    .div-body-1 {
-        flex: 1 1 100%;
+      .side-bar-div-3 {
+        background-color: rgb(249 115 22);
+        color: rgb(148 163 184);
         width: 100%;
-    }
+        position: relative;
+        top: 95px;
+        display: flex;
+        flex-direction: row;
+        column-gap: 20px;
+        align-items: center;
+        height: 7%;
+        border-radius: 11px;
+        border: none;
+      }
 
-    .second-div-big {
-        padding: 10px;
-    }
+      .Dashboard,
+      .project,
+      .cost-control,
+      .Schedule,
+      .materials,
+      .site-reports,
+      .Valuations,
+      .teams {
+        font-size: 17px; /* I actually would have just use one class here but it skip my mind and laziness says it okay like that */
+        font-weight: 400; /* It easy for identification of all buttons in side bar */
+        color: white;
+      }
 
-    .second-div-big-1 {
-        padding: 10px;
-    }
-
-
-    .right-big-1 {
-        gap: 6px;
-    }
-
-    .progressive-line{
+      .side-bar-div-4 {
+        background-color: black;
         width: 100%;
-    }
+        position: relative;
+        top: 100px;
+        display: flex;
+        flex-direction: row;
+        column-gap: 20px;
+        align-items: center;
+        height: 7%;
+        border-radius: 11px;
+        border: none;
+      }
 
-    .second-div-big-1{
-        min-width: 300px;
-    }
+      .side-bar-div-5 {
+        background-color: black;
+        width: 100%;
+        position: relative;
+        top: 105px;
+        display: flex;
+        flex-direction: row;
+        column-gap: 20px;
+        align-items: center;
+        height: 7%;
+        border-radius: 11px;
+        border: none;
+      }
 
-    .third-line{
-        font-size: 10px;
-        line-height: 1.4;
-    }
+      .side-bar-div-6 {
+        background-color: black;
+        width: 100%;
+        position: relative;
+        top: 110px;
+        display: flex;
+        flex-direction: row;
+        column-gap: 20px;
+        align-items: center;
+        height: 7%;
+        border-radius: 11px;
+        border: none;
+      }
 
-}
+      .side-bar-div-7 {
+        background-color: black;
+        width: 100%;
+        position: relative;
+        top: 115px;
+        display: flex;
+        flex-direction: row;
+        column-gap: 20px;
+        align-items: center;
+        height: 7%;
+        border-radius: 11px;
+        border: none;
+      }
 
+      .side-bar-div-8 {
+        background-color: black;
+        width: 100%;
+        position: relative;
+        top: 120px;
+        display: flex;
+        flex-direction: row;
+        column-gap: 20px;
+        align-items: center;
+        height: 7%;
+        border-radius: 11px;
+        border: none;
+      }
 
+      .side-bar-div-9 {
+        background-color: black;
+        width: 100%;
+        position: relative;
+        top: 125px;
+        display: flex;
+        flex-direction: row;
+        column-gap: 20px;
+        align-items: center;
+        height: 7%;
+        border-radius: 11px;
+        border: none;
+      }
+
+      .side-bar-div-10 {
+        background-color: black;
+        width: 100%;
+        position: relative;
+        top: 130px;
+        display: flex;
+        flex-direction: row;
+        column-gap: 20px;
+        align-items: center;
+        height: 7%;
+        border-radius: 11px;
+        border: none;
+      }
+
+      /* All the properties when hover on the side-bar buttons */
+
+      .side-bar-div-3:hover {
+        --tw-bg-opacity: 1;
+        cursor: pointer;
+      }
+
+      .side-bar-div-4:hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+        cursor: pointer;
+      }
+
+      .side-bar-div-5:hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+        cursor: pointer;
+      }
+
+      .side-bar-div-6:hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+        cursor: pointer;
+      }
+
+      .side-bar-div-7:hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+        cursor: pointer;
+      }
+
+      .side-bar-div-8:hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+        cursor: pointer;
+      }
+
+      .side-bar-div-9:hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+        cursor: pointer;
+      }
+
+      .side-bar-div-10:hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+        cursor: pointer;
+      }
+
+      .side-bar-bottom {
+        color: rgb(148 163 184);
+        font-size: 13px;
+        position: absolute;
+        bottom: 0;
+      }
+
+      /* Heading */
+      .Heading-stirrups {
+        color: rgb(148 163 184);
+        font-size: 15px;
+      }
+
+      .heading-dashboard {
+        font-weight: bold;
+        color: black;
+        font-size: 30px; /* The size of the dashboard heading */
+        line-height: 1.2;
+      }
+
+      .heading-new-project {
+        /* The orange button heading containing new project */
+        background-color: rgb(249 115 22);
+        font-size: 14px;
+        width: 130px;
+        border: none;
+        border-radius: 10px;
+        height: 45px;
+        color: white;
+      }
+
+      .first-div-line {
+        /* The heading containing the dashboard and button new project */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* The body after the side-bar */
+
+      .Main-body {
+        margin-left: 232px;
+        padding: 15px;
+        background-color: rgb(241 245 249);
+        height: 100%;
+        margin-top: 0;
+        line-height: 1.5;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .Main-body-2 {
+        display: flex;
+        flex-direction: row;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .cross {
+        /* Not sure where this class belongs to */
+        margin-right: 30px;
+      }
+
+      /* Div's in the body 1-4 small card*/
+      .div-body-1 {
+        background-color: white;
+        height: 85px;
+        width: 275px;
+        border-radius: 12px;
+        padding-left: 10px;
+        padding-top: 8px;
+      }
+
+      .div-body-general-bold {
+        /* The bold wordings in all small card div */
+        font-weight: bold;
+        font-size: 21px;
+        line-height: 1.2;
+      }
+
+      .div-body-general-1 {
+        /* The non bold wordings in all small card div */
+        color: rgb(148 163 184);
+        font-size: 15px;
+      }
+
+      .Div-grid {
+        /* The grid containing all the small card div */
+        display: flex;
+        flex-direction: row;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      /* Second line big div */
+      .second-div-big {
+        /* The div containing all the big card div's */
+        background-color: white;
+        display: grid;
+        width: min(800px, 100%);
+        border-radius: 8px;
+        gap: 15px;
+        padding: 15px;
+      }
+
+      .second-div-big-project-portfolio {
+        color: black;
+        font-weight: 400;
+        font-size: 15px;
+      }
+
+      .second-div-big-live-management {
+        font-size: 12px;
+        color: rgb(148 163 184);
+      }
+
+      .line-flex {
+        /* The div/line containing the live management and project portfolio wordings */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* All the div's in the second big div */
+      .second-div-big-1 {
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+      }
+
+      .first-line {
+        font-weight: bold;
+        font-size: 15px;
+      }
+
+      .second-line {
+        color: rgb(148 163 184);
+        font-size: 14px;
+        font-weight: 100;
+        line-height: 14px;
+      }
+
+      .third-line {
+        color: rgb(148 163 184);
+        font-size: 12px;
+      }
+
+      .green-circle {
+        background-color: rgb(209 250 229);
+        border-radius: 12px;
+        height: 30px;
+        width: 70px;
+        padding-left: 4px;
+        line-height: 25px;
+      }
+
+      .green-circle-word {
+        font-size: 12px;
+      }
+
+      .right-big-1 {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .left-big-1 {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        width: 500px;
+      }
+
+      .box-1 {
+        /* The first big card div */
+        border: 1px solid #e5e7eb;
+        width: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+      }
+
+      .update {
+        font-size: 12px;
+      }
+
+      .box-2 {
+        border: 1px solid red;
+        width: 60px;
+        color: red;
+        background-color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+      }
+
+      button:focus-visible {
+        outline: 3px solid rgb(96 165 250);
+        outline-offset: 2px;
+      }
+
+      .box-1-2 {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+      }
+
+      /* The progressive lines */
+
+      .progressive-line {
+        background: rgb(241 245 249);
+        width: 100%; /* For the length of all progressive bar */
+        height: 10px;
+        border-radius: 5px;
+        margin-top: 10px;
+      }
+
+      .progressive-fill {
+        width: 58%; /* Adjustable for the progress */
+        height: 10px;
+        background-color: rgb(249 115 22);
+        border-radius: 5px;
+      }
+
+      .progressive-fill-2 {
+        width: 50%; /* Adjustable for the progress */
+        height: 10px;
+        background-color: rgb(249 115 22);
+        border-radius: 5px;
+      }
+
+      .progressive-fill-3 {
+        width: 91%; /* Adjustable for the progress */
+        height: 10px;
+        background-color: rgb(249 115 22);
+        border-radius: 5px;
+      }
+
+      .red-circle {
+        background-color: rgb(254 226 226);
+        border-radius: 12px;
+        height: 30px;
+        width: 70px;
+        padding-left: 4px;
+        line-height: 25px;
+      }
+
+      /* Smallest div 3rd mini div */
+      .mini-div-1 {
+        /* The side orange underline */
+        background-color: white;
+        height: 30px;
+        border-left: 3.5px solid rgb(249 115 22);
+        padding: 5px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+      }
+
+      /* The lines of all row of wordings beside the orange line */
+      .mini-div-1-line-1 {
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      .mini-div-1-line-2 {
+        color: rgb(148 163 184);
+        font-size: 11px;
+      }
+      /* The mini div properties/body */
+      .mini-div {
+        background-color: white;
+        padding: 20px;
+        min-width: 320px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        gap: 20px;
+        height: 500px;
+      }
+
+      .mini-div-heading {
+        /* The heading in the mini div */
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 15px;
+      }
+
+      @media (max-width: 1200px) {
+        .Main-body-2 {
+          gap: 16px;
+        }
+
+        .second-div-big-1 {
+          align-items: flex-start;
+          gap: 14px;
+        }
+
+        .third-line {
+          font-size: 10px;
+          line-height: 1.4;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .side-bar {
+          position: relative;
+          width: 100%;
+          height: auto;
+          padding: 12px;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .side-bar-div-1 {
+          position: static;
+          width: 100%;
+          margin-bottom: 8px;
+        }
+
+        .side-bar-div-3,
+        .side-bar-div-4,
+        .side-bar-div-5,
+        .side-bar-div-6,
+        .side-bar-div-7,
+        .side-bar-div-8,
+        .side-bar-div-9,
+        .side-bar-div-10 {
+          position: static;
+          top: auto;
+          width: auto;
+          height: auto;
+          min-height: 40px;
+          flex: 1 1 125px;
+          padding: 8px;
+          gap: 8px;
+        }
+
+        .Dashboard,
+        .project,
+        .cost-control,
+        .Schedule,
+        .materials,
+        .site-reports,
+        .Valuations,
+        .teams {
+          font-size: 13px;
+        }
+
+        svg {
+          left: 0;
+          flex-shrink: 0;
+        }
+
+        .side-bar-bottom {
+          display: none;
+        }
+
+        .Main-body {
+          margin-left: 0;
+          padding: 12px;
+          width: 100%;
+        }
+
+        .heading-dashboard {
+          font-size: 25px;
+          line-height: 1.2;
+        }
+
+        .heading-new-project {
+          width: auto;
+          min-width: 115px;
+          padding: 0 10px;
+        }
+
+        .div-body-1 {
+          flex: 1 1 100%;
+          width: 100%;
+        }
+
+        .second-div-big {
+          padding: 10px;
+          width: 100%;
+        }
+
+        .second-div-big-1 {
+          padding: 10px;
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .left-big-1 {
+          width: 100%;
+        }
+
+        .right-big-1 {
+          gap: 6px;
+          align-items: flex-start;
+          margin-bottom: 0;
+        }
+
+        .progressive-line {
+          width: 100%;
+        }
+
+        .second-div-big-1 {
+          min-width: 300px;
+        }
+
+        .third-line {
+          font-size: 10px;
+          line-height: 1.4;
+        }
+      }
     </style>
-</head>
-<body>
-   <main>
-     <!-- Side-bar -->
-     <div class="side-bar">
+  </head>
+  <body>
+    <main>
+      <!-- Side-bar -->
+      <div class="side-bar">
         <div class="side-bar-div-1">
-            <div class="box-s">
-                S
-            </div>
-            
-           <div class="side-bar-div-2">
-             <p class="stirrups">
-                STIRRUPS
-            </p>
-            <P class="projecthub">
-                ProjectHub
-            </P>
-            </div>
+          <div class="box-s">S</div>
+
+          <div class="side-bar-div-2">
+            <p class="stirrups">STIRRUPS</p>
+            <p class="projecthub">ProjectHub</p>
+          </div>
         </div>
 
-        <button class="side-bar-div-3">
-            
-                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard preview-icon"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
-                <rect width="7" height="9" x="3" y="3" rx="1"></rect>
-                <rect width="7" height="5" x="14" y="3" rx="1"></rect>
-                <rect width="7" height="9" x="14" y="12" rx="1"></rect>
-                <rect width="7" height="5" x="3" y="16" rx="1"></rect>
-                </svg>
-            
-            <p class="Dashboard">
-                Dashboard
-            </p>
+        <button type="button" class="side-bar-div-3">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-layout-dashboard preview-icon"
+          >
+            <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+            <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+            <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+            <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+          </svg>
+
+          <p class="Dashboard">Dashboard</p>
         </button>
 
-        <button class="side-bar-div-4">
-            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building-complex preview-icon"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg>
-            <p class="project">
-                Project
-            </p>
+        <button type="button" class="side-bar-div-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-building-complex preview-icon"
+          >
+            <path d="M10 12h4" />
+            <path d="M10 8h4" />
+            <path d="M14 21v-3a2 2 0 0 0-4 0v3" />
+            <path
+              d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"
+            />
+            <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
+          </svg>
+          <p class="project">Project</p>
         </button>
 
-        <button class="side-bar-div-5">
-            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-dollar-sign preview-icon"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
-            <p class="cost-control">
-                Cost Control
-            </p>
+        <button type="button" class="side-bar-div-5">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-circle-dollar-sign preview-icon"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+            <path d="M12 18V6" />
+          </svg>
+          <p class="cost-control">Cost Control</p>
         </button>
 
-        <button class="side-bar-div-6">
-             <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days preview-icon"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg>
-            <p class="Schedule">
-                Schedule
-            </p>
+        <button type="button" class="side-bar-div-6">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-calendar-days preview-icon"
+          >
+            <path d="M8 2v3" />
+            <path d="M16 2v3" />
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18" />
+            <path d="M8 13h.01" />
+            <path d="M12 13h.01" />
+            <path d="M16 13h.01" />
+            <path d="M8 17h.01" />
+            <path d="M12 17h.01" />
+            <path d="M16 17h.01" />
+          </svg>
+          <p class="Schedule">Schedule</p>
         </button>
 
-        <button class="side-bar-div-7">
-            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck preview-icon"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
-            <p class="materials">
-                Materials
-            </p>
+        <button type="button" class="side-bar-div-7">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-truck preview-icon"
+          >
+            <path
+              d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"
+            />
+            <path d="M15 18H9" />
+            <path
+              d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"
+            />
+            <circle cx="17" cy="18" r="2" />
+            <circle cx="7" cy="18" r="2" />
+          </svg>
+          <p class="materials">Materials</p>
         </button>
 
-        <button class="side-bar-div-8">
-               <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-list preview-icon"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
-            <p class="site-reports">
-                Site Reports
-            </p>
+        <button type="button" class="side-bar-div-8">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-clipboard-list preview-icon"
+          >
+            <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+            <path
+              d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+            />
+            <path d="M12 11h4" />
+            <path d="M12 16h4" />
+            <path d="M8 11h.01" />
+            <path d="M8 16h.01" />
+          </svg>
+          <p class="site-reports">Site Reports</p>
         </button>
 
-        <button class="side-bar-div-9">
-             <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text preview-icon"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-            <p class="Valuations">
-                Valuations
-            </p>
+        <button type="button" class="side-bar-div-9">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-file-text preview-icon"
+          >
+            <path
+              d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+            />
+            <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+            <path d="M10 9H8" />
+            <path d="M16 13H8" />
+            <path d="M16 17H8" />
+          </svg>
+          <p class="Valuations">Valuations</p>
         </button>
 
-        <button class="side-bar-div-10">
-            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users preview-icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
-            <p class="teams">
-                Teams
-            </p>
+        <button type="button" class="side-bar-div-10">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-users preview-icon"
+          >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <circle cx="9" cy="7" r="4" />
+          </svg>
+          <p class="teams">Teams</p>
         </button>
 
         <div class="side-bar-bottom">
-            <P>
-                Construction Management &bull; v1.0
-            </P>
+          <p>Construction Management &bull; v1.0</p>
         </div>
+      </div>
 
-     </div>
+      <!-- The body after the side bar Html -->
 
-     <!-- The body after the side bar Html -->
-
-     <div class="Main-body">
-       <div class="first-div-line">
+      <div class="Main-body">
+        <div class="first-div-line">
           <div>
-        <p class="Heading-stirrups">
-            stirrups Engineering & Construction Ltd
-        </p>
+            <p class="Heading-stirrups">
+              stirrups Engineering & Construction Ltd
+            </p>
 
-        
-        <p class="heading-dashboard">
-            Dashboard
-        </p>
-     </div>
+            <p class="heading-dashboard">Dashboard</p>
+          </div>
 
-     <button class="heading-new-project">
+          <button type="button" class="heading-new-project">
             + New Project
-        </button>
-       </div>
+          </button>
+        </div>
 
-       <div class="Div-grid">
-        <div class="div-body-1">
-         <p class="div-body-general-1">
-                Active Projects
-            </p>
-            <p class="div-body-general-bold">
-                3
-            </p>
-       </div>
+        <div class="Div-grid">
+          <div class="div-body-1">
+            <p class="div-body-general-1">Active Projects</p>
+            <p class="div-body-general-bold">3</p>
+          </div>
 
-       <div class="div-body-1">
-         <p class="div-body-general-1">
-                Portfolio Budget
-            </p>
-            <p class="div-body-general-bold">
-               ₦9,076,000,000
-            </p>
-       </div>
+          <div class="div-body-1">
+            <p class="div-body-general-1">Portfolio Budget</p>
+            <p class="div-body-general-bold">₦9,076,000,000</p>
+          </div>
 
-       <div class="div-body-1">
-         <p class="div-body-general-1">
-                Cost Committed
-            </p>
-            <p class="div-body-general-bold">
-               ₦6,948,000,000
-            </p>
-       </div>
+          <div class="div-body-1">
+            <p class="div-body-general-1">Cost Committed</p>
+            <p class="div-body-general-bold">₦6,948,000,000</p>
+          </div>
 
-       <div class="div-body-1">
-         <p class="div-body-general-1">
-                Avg. Progress
-            </p>
-            <p class="div-body-general-bold">
-               66%
-            </p>
-       </div>
-       </div>
+          <div class="div-body-1">
+            <p class="div-body-general-1">Avg. Progress</p>
+            <p class="div-body-general-bold">66%</p>
+          </div>
+        </div>
 
-       <div class="Main-body-2">
-        <div class="second-div-big">
-       <div class="line-flex">
-         <p class="second-div-big-project-portfolio">
-            Project Portfolio
-        </p>
+        <div class="Main-body-2">
+          <div class="second-div-big">
+            <div class="line-flex">
+              <p class="second-div-big-project-portfolio">Project Portfolio</p>
 
-        <p class="second-div-big-live-management">
-          Live management view
-        </p>
-       </div>
-
-        <div class="second-div-big-1">
-            <div class="left-big-1">
-           <div>
-             <p class="first-line">
-                Alaro City Resident Block
-            </p>
-            <p class="second-line">
-                Origin Tech Group &bull; Lagos
-            </p>
-           </div>
-            <p class="third-line">
-                Progress 58%
-            </p>
-           <div class="box-1-2">
-             <div class="box-1">
-                <p class="update">
-                Update +5%
-            </p>
+              <p class="second-div-big-live-management">Live management view</p>
             </div>
-            <button class="box-2">
-                Delete
-            </button>
-           </div>
-           <div class="progressive-line">
-            <div class="progressive-fill">
-                
+
+            <div class="second-div-big-1">
+              <div class="left-big-1">
+                <div>
+                  <p class="first-line">Alaro City Resident Block</p>
+                  <p class="second-line">Origin Tech Group &bull; Lagos</p>
+                </div>
+                <p class="third-line">Progress 58%</p>
+                <div class="box-1-2">
+                  <div class="box-1">
+                    <p class="update">Update +5%</p>
+                  </div>
+                  <button type="button" class="box-2">Delete</button>
+                </div>
+                <div class="progressive-line">
+                  <div class="progressive-fill"></div>
+                </div>
+              </div>
+
+              <div class="right-big-1">
+                <div class="green-circle">
+                  <p class="green-circle-word">On Track</p>
+                </div>
+                <p class="third-line">₦388,000,000 / ₦776,000,000</p>
+              </div>
             </div>
-           </div>
-           
-        </div>
 
-        <div class="right-big-1">
-            <div class="green-circle">
-                <p class="green-circle-word">
-                    On Track
-                </p>
-               
+            <div class="second-div-big-1">
+              <div class="left-big-1">
+                <div>
+                  <p class="first-line">Rhema LTT Fence Line</p>
+                  <p class="second-line">Rhema Project &bull; Lagos</p>
+                </div>
+                <p class="third-line">Progress 50%</p>
+                <div class="box-1-2">
+                  <div class="box-1">
+                    <p class="update">Update +5%</p>
+                  </div>
+                  <button type="button" class="box-2">Delete</button>
+                </div>
+
+                <div class="progressive-line">
+                  <div class="progressive-fill-2"></div>
+                </div>
+              </div>
+
+              <div class="right-big-1">
+                <div class="green-circle">
+                  <p class="green-circle-word">On Track</p>
+                </div>
+                <p class="third-line">₦1,840,000,000 / ₦3,200,000,000</p>
+              </div>
             </div>
-             <p class="third-line">
-                    ₦388,000,000 / ₦776,000,000
-                </p>
-        </div>
-        </div>
 
-         <div class="second-div-big-1">
-            <div class="left-big-1">
-           <div>
-             <p class="first-line">
-                Rhema LTT Fence Line
-            </p>
-            <p class="second-line">
-               Rhema Project &bull; Lagos
-            </p>
-           </div>
-            <p class="third-line">
-                Progress 50%
-            </p>
-           <div class="box-1-2">
-             <div class="box-1">
-                <p class="update">
-                Update +5%
-            </p>
+            <div class="second-div-big-1">
+              <div class="left-big-1">
+                <div>
+                  <p class="first-line">FIRS Abuja Building</p>
+                  <p class="second-line">FIRS &bull; Abuja</p>
+                </div>
+                <p class="third-line">Progress 91%</p>
+                <div class="box-1-2">
+                  <div class="box-1">
+                    <p class="update">Update +5%</p>
+                  </div>
+                  <button type="button" class="box-2">Delete</button>
+                </div>
+                <div class="progressive-line">
+                  <div class="progressive-fill-3"></div>
+                </div>
+              </div>
+
+              <div class="right-big-1">
+                <div class="red-circle">
+                  <p class="green-circle-word">At Risk</p>
+                </div>
+                <p class="third-line">₦4,720,000,000 / ₦5,100,000,000</p>
+              </div>
             </div>
-            <button class="box-2">
-                Delete
-            </button>
-           </div>
-           
-            <div class="progressive-line">
-            <div class="progressive-fill-2">
+          </div>
+          <div class="mini-div">
+            <p class="mini-div-heading">Management Priorities</p>
+            <div class="mini-div-1">
+              <p class="mini-div-1-line-1">Cost Control</p>
+              <p class="mini-div-1-line-2">
+                Review committed cost against approved budget
+              </p>
             </div>
-           </div>
-           
-           
-        </div>
 
-        <div class="right-big-1">
-            <div class="green-circle">
-                <p class="green-circle-word">
-                    On Track
-                </p>
-               
+            <div class="mini-div-1">
+              <p class="mini-div-1-line-1">Schedule</p>
+              <p class="mini-div-1-line-2">
+                Update critical path and look-ahead plan
+              </p>
             </div>
-             <p class="third-line">
-                    ₦1,840,000,000 / ₦3,200,000,000
-                </p>
-        </div>
-        </div>
 
-         <div class="second-div-big-1">
-            <div class="left-big-1">
-           <div>
-             <p class="first-line">
-              FIRS Abuja Building
-            </p>
-            <p class="second-line">
-               FIRS &bull; Abuja
-            </p>
-           </div>
-            <p class="third-line">
-                Progress 91%
-            </p>
-           <div class="box-1-2">
-             <div class="box-1">
-                <p class="update">
-                Update +5%
-            </p>
+            <div class="mini-div-1">
+              <p class="mini-div-1-line-1">Materials</p>
+              <p class="mini-div-1-line-2">
+                Track major procurement and delivery dates
+              </p>
             </div>
-            <button class="box-2">
-                Delete
-            </button>
-           </div>
-           <div class="progressive-line">
-            <div class="progressive-fill-3">
-                
+
+            <div class="mini-div-1">
+              <p class="mini-div-1-line-1">Valuation</p>
+              <p class="mini-div-1-line-2">
+                Monitor submitted, certified and paid amount
+              </p>
             </div>
-           </div>
-           
-        </div>
 
-        <div class="right-big-1">
-            <div class="red-circle">
-                <p class="green-circle-word">
-                    On Track
-                </p>
-               
+            <div class="mini-div-1">
+              <p class="mini-div-1-line-1">Site reports</p>
+              <p class="mini-div-1-line-2">
+                Capture daily progress, manpower and constraints
+              </p>
             </div>
-             <p class="third-line">
-                    ₦4,720,000,000 / ₦5,100,000,000
-                </p>
+          </div>
         </div>
-        </div>
-
-       </div>
-       <div class="mini-div">
-        <p class="mini-div-heading">
-            Management Priorities
-        </p>
-        <div class="mini-div-1">
-            <p class="mini-div-1-line-1">
-                Cost Control
-            </p>
-            <p class="mini-div-1-line-2">
-                Review committed cost againist approved budget
-            </p>
-        </div>
-
-        <div class="mini-div-1">
-            <p class="mini-div-1-line-1">
-               Schedule
-            </p>
-            <p class="mini-div-1-line-2">
-               Update critical path and lock-ahead plan
-            </p>
-        </div>
-
-        <div class="mini-div-1">
-            <p class="mini-div-1-line-1">
-              Materials
-            </p>
-            <p class="mini-div-1-line-2">
-               Track major procurement and delivery dates
-            </p>
-        </div>
-
-        <div class="mini-div-1">
-            <p class="mini-div-1-line-1">
-              Valuation
-            </p>
-            <p class="mini-div-1-line-2">
-               Monitor submitted, certified and paid amount
-            </p>
-        </div>
-
-        <div class="mini-div-1">
-            <p class="mini-div-1-line-1">
-             Site reports
-            </p>
-            <p class="mini-div-1-line-2">
-              Capture daily progress, manpower and constraints
-            </p>
-        </div>
-       </div>
-
-       </div>
-
-       
-     </div>
-   </main>
-     
-</body>
+      </div>
+    </main>
+  </body>
 </html>
-
-
-
-
