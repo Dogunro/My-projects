@@ -536,9 +536,27 @@
       }
 
       function updateDisplay() {
-        resultElement.textContent = displayValue;
+        const hasFinalResult = expressionValue.endsWith(" =");
+        const expressionForPreview = expressionValue.replace(/\s+=$/, "");
+        const completeExpression = expressionForPreview.replace(
+          /\s+[+\-*/]$/,
+          "",
+        );
+        const preview =
+          !hasError && !hasFinalResult && completeExpression
+            ? evaluateExpression(completeExpression)
+            : null;
+        resultElement.textContent =
+          hasError || hasFinalResult
+            ? displayValue
+            : preview
+              ? preview.error || formatResult(preview.value)
+              : displayValue;
         expressionElement.textContent = expressionValue;
-        resultElement.classList.toggle("error", hasError);
+        resultElement.classList.toggle(
+          "error",
+          hasError || Boolean(preview && preview.error),
+        );
       }
 
       function setActiveOperator(activeOperator) {
