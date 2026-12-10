@@ -1,5 +1,3 @@
-
-
-console.log("David, 16yrs, JavaScript")
-
-
+const name = 'David';
+const language = 'JavaScript';
+console.log('Hello ' + name + ' I am learning ' + language);
