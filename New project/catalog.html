@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Catalog - Tech-Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --purple: #6138d9;
+      --ink: #211b55;
+      --muted: #706b8d;
+      --line: #e5e0f3;
+      --green: #20b76a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f3f0fa;
+      font-family: Inter, ui-rounded, "Segoe UI", Arial, sans-serif;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 14px;
+      color: #fff;
+      background: linear-gradient(180deg, #6330e8, #4820c5, #35149f);
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(45, 15, 130, 0.2);
+    }
+
+    .logo {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .logo i {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 42px;
+    }
+
+    .logo h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #eee9ff;
+      font-size: 13px;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .nav-link i {
+      width: 20px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .nav-link.active {
+      color: #fff;
+      background: linear-gradient(90deg, #9a52ef, #7d36df);
+      box-shadow: 0 5px 14px rgba(20, 0, 70, 0.22);
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateX(3px);
+    }
+
+    .premium-card {
+      margin-top: auto;
+      padding: 14px 12px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #9c50ef, #7132d5);
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(20, 0, 80, 0.2);
+    }
+
+    .premium-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 68px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .premium-image i {
+      color: #ffcf47;
+      font-size: 35px;
+    }
+
+    .premium-image i:first-child {
+      color: #292080;
+      font-size: 42px;
+    }
+
+    .premium-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .premium-card p {
+      margin: 0 0 12px;
+      color: #f0eaff;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .premium-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 8px;
+      border-radius: 30px;
+      color: #4a24c2;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 18px 22px 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      min-height: 70px;
+      margin-bottom: 22px;
+      padding: 10px 16px;
+      border: 1px solid #fff;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 30px rgba(53, 35, 119, 0.08);
+    }
+
+    .welcome {
+      min-width: 210px;
+    }
+
+    .welcome small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .welcome h1 {
+      margin: 2px 0 0;
+      font-size: 22px;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: #faf9fe;
+      font: inherit;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-button {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 11px;
+      color: #fff;
+      background: linear-gradient(135deg, #8051eb, #4a20c5);
+    }
+
+    .notification-count {
+      position: absolute;
+      top: -7px;
+      right: -5px;
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f13f67;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      font-weight: 750;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(135deg, #7851ed, #4520bd);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .page-title {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 18px;
+    }
+
+    .title-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(135deg, #7d52ef, #4a20c4);
+      font-size: 23px;
+    }
+
+    .page-title h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -1px;
+    }
+
+    .page-title p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .category-panel,
+    .catalog-card,
+    .learning-banner {
+      border: 1px solid #fff;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(57, 38, 118, 0.08);
+    }
+
+    .category-panel {
+      align-self: start;
+      padding: 16px;
+      border-radius: 17px;
+    }
+
+    .category-panel h2 {
+      margin: 0 0 14px;
+      font-size: 17px;
+    }
+
+    .category-list {
+      display: grid;
+      gap: 5px;
+    }
+
+    .category {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 0;
+      border-radius: 9px;
+      color: #514b70;
+      background: transparent;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .category i {
+      width: 18px;
+      color: var(--purple);
+      text-align: center;
+    }
+
+    .category span {
+      margin-left: auto;
+      padding: 3px 7px;
+      border-radius: 99px;
+      color: var(--purple);
+      background: #eee8ff;
+      font-size: 10px;
+    }
+
+    .category.active {
+      color: var(--purple);
+      background: #eee8ff;
+    }
+
+    .learning-banner {
+      margin-top: 16px;
+      padding: 18px 12px;
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(145deg, #8e4dec, #5927ce);
+      text-align: center;
+    }
+
+    .learning-banner i {
+      display: block;
+      margin-bottom: 8px;
+      color: #ffd45a;
+      font-size: 42px;
+    }
+
+    .learning-banner h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .learning-banner p {
+      margin: 0 0 12px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .learning-banner a {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 99px;
+      color: var(--purple);
+      background: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .catalog-content {
+      min-width: 0;
+    }
+
+    .catalog-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .catalog-search,
+    .catalog-select,
+    .filter-button {
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      color: #514b70;
+      background: #fff;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .catalog-search {
+      padding: 0 14px 0 40px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23613%38d9' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m16.5 16.5 4 4'/%3E%3C/svg%3E") 13px center / 18px no-repeat,
+        #fff;
+    }
+
+    .catalog-select {
+      min-width: 125px;
+      padding: 0 30px 0 12px;
+    }
+
+    .filter-button {
+      padding: 0 16px;
+      border-color: var(--purple);
+      color: #fff;
+      background: var(--purple);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .catalog-card {
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    .catalog-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 110px;
+      overflow: hidden;
+      color: #fff;
+      font-size: 23px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #193c96, #7041e9);
+    }
+
+    .catalog-card:nth-child(2) .catalog-art {
+      background: linear-gradient(135deg, #1d1a5b, #7d35dd);
+    }
+
+    .catalog-card:nth-child(3) .catalog-art {
+      background: linear-gradient(135deg, #313bb5, #2f9bd4);
+    }
+
+    .catalog-card:nth-child(4) .catalog-art {
+      background: linear-gradient(135deg, #18264f, #2b8d95);
+    }
+
+    .catalog-card:nth-child(5) .catalog-art {
+      background: linear-gradient(135deg, #f05248, #6836df);
+    }
+
+    .catalog-card:nth-child(6) .catalog-art {
+      background: linear-gradient(135deg, #2c245f, #1b9bc6);
+    }
+
+    .catalog-art::before {
+      content: "";
+      position: absolute;
+      width: 104px;
+      height: 62px;
+      border: 5px solid rgba(91, 211, 255, 0.48);
+      border-radius: 10px;
+      background: rgba(10, 25, 84, 0.68);
+      box-shadow: 30px 22px 0 rgba(179, 137, 255, 0.25);
+      transform: rotate(-6deg);
+    }
+
+    .catalog-art span {
+      position: relative;
+      z-index: 1;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(8, 16, 70, 0.66);
+    }
+
+    .free-badge {
+      position: absolute;
+      z-index: 2;
+      top: 9px;
+      right: 9px;
+      padding: 5px 8px;
+      border-radius: 99px;
+      background: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .favorite {
+      position: absolute;
+      z-index: 2;
+      right: 9px;
+      bottom: 8px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(28, 19, 89, 0.5);
+      cursor: pointer;
+    }
+
+    .catalog-body {
+      padding: 13px;
+    }
+
+    .catalog-body h2 {
+      min-height: 40px;
+      margin: 0 0 9px;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .instructor {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+      color: #514b70;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .instructor-avatar {
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(135deg, #7b56e8, #4320bd);
+      font-size: 9px;
+    }
+
+    .course-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .rating {
+      color: #ee9f23;
+      font-weight: 800;
+    }
+
+    .progress {
+      height: 7px;
+      margin: 11px 0 12px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #ece8f7;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #7848ed, #5121cf);
+    }
+
+    .enroll-button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      border: 0;
+      border-radius: 9px;
+      color: #fff;
+      background: linear-gradient(135deg, #7042e9, #4d25cc);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1200px) {
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .catalog-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .category-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .learning-banner {
+        display: none;
+      }
+
+      .catalog-toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .nav-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .premium-card {
+        margin-top: 18px;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .search {
+        order: 3;
+        flex-basis: 100%;
+      }
+
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-leaf"></i>
+        <h2>Tech-Home</h2>
+      </div>
+
+      <nav class="nav-menu" aria-label="Dashboard navigation">
+        <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="courses.html" class="nav-link"><i class="fa-solid fa-play"></i><span>My Courses</span></a>
+        <a href="catalog.html" class="nav-link active"><i class="fa-solid fa-grip"></i><span>Course Catalog</span></a>
+        <a href="exams.html" class="nav-link"><i class="fa-solid fa-clipboard-list"></i><span>Exams</span></a>
+        <a href="workspace.html?section=schedule" class="nav-link"><i class="fa-solid fa-calendar-days"></i><span>Schedule</span></a>
+        <a href="workspace.html?section=chat" class="nav-link"><i class="fa-solid fa-comment-dots"></i><span>Chat</span></a>
+        <a href="workspace.html?section=friends" class="nav-link"><i class="fa-solid fa-user-group"></i><span>Friends</span></a>
+        <a href="workspace.html?section=achievements" class="nav-link"><i class="fa-solid fa-trophy"></i><span>Achievements</span></a>
+        <a href="workspace.html?section=settings" class="nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a href="workspace.html?section=help" class="nav-link"><i class="fa-solid fa-circle-question"></i><span>Help</span></a>
+        <a href="Index.html" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+      </nav>
+
+      <div class="premium-card">
+        <div class="premium-image">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <h3>Upgrade to Premium</h3>
+        <p>Unlock more features and get certified!</p>
+        <a href="workspace.html?section=premium" class="premium-button">Go Premium <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="welcome">
+          <small>Welcome back 👋</small>
+          <h1 id="dashboard-name">Student</h1>
+        </div>
+        <input class="search" type="search" placeholder="Search courses, exams here..." aria-label="Search courses">
+        <div class="header-actions">
+          <button class="icon-button" type="button" aria-label="Messages"><i class="fa-solid fa-message"></i></button>
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i><span class="notification-count">3</span>
+          </button>
+        </div>
+        <div class="profile">
+          <span class="avatar" id="profile-avatar">S</span>
+          <span id="profile-name">Student</span>
+        </div>
+      </header>
+
+      <div class="page-title">
+        <span class="title-icon"><i class="fa-solid fa-book-open"></i></span>
+        <div>
+          <h1>Course Catalog</h1>
+          <p>Discover amazing courses to boost your skills</p>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="category-panel">
+          <h2><i class="fa-solid fa-grip"></i> Categories</h2>
+          <div class="category-list">
+            <button class="category active" type="button" data-category="all"><i class="fa-solid fa-grip"></i>All Categories<span>128</span></button>
+            <button class="category" type="button" data-category="development"><i class="fa-solid fa-code"></i>Web Development<span>24</span></button>
+            <button class="category" type="button" data-category="mobile"><i class="fa-solid fa-mobile-screen"></i>Mobile Development<span>18</span></button>
+            <button class="category" type="button" data-category="design"><i class="fa-solid fa-palette"></i>UI/UX Design<span>20</span></button>
+            <button class="category" type="button" data-category="data"><i class="fa-solid fa-chart-column"></i>Data Science<span>16</span></button>
+            <button class="category" type="button" data-category="ai"><i class="fa-solid fa-brain"></i>Artificial Intelligence<span>14</span></button>
+            <button class="category" type="button" data-category="security"><i class="fa-solid fa-shield-halved"></i>Cybersecurity<span>12</span></button>
+            <button class="category" type="button" data-category="cloud"><i class="fa-solid fa-cloud"></i>Cloud Computing<span>10</span></button>
+            <button class="category" type="button" data-category="graphic"><i class="fa-solid fa-image"></i>Graphic Design<span>14</span></button>
+          </div>
+
+          <div class="learning-banner">
+            <i class="fa-solid fa-trophy"></i>
+            <h3>Learn Anytime, Anywhere!</h3>
+            <p>Start your learning journey today.</p>
+            <a href="catalog.html">Get Started →</a>
+          </div>
+        </aside>
+
+        <section class="catalog-content">
+          <div class="catalog-toolbar">
+            <input class="catalog-search" type="search" placeholder="Search for courses..." aria-label="Search course catalog">
+            <select class="catalog-select" aria-label="Course level">
+              <option>All Levels</option>
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+            <select class="catalog-select" aria-label="Sort courses">
+              <option>Sort by: Popular</option>
+              <option>Sort by: Latest</option>
+              <option>Sort by: Rating</option>
+            </select>
+            <button class="filter-button" id="reset-filters" type="button"><i class="fa-solid fa-filter"></i> Reset Filters</button>
+          </div>
+
+          <div class="catalog-grid">
+            <article class="catalog-card" data-category="development">
+              <div class="catalog-art"><span>&lt;/&gt;</span><b class="free-badge">Free</b><button class="favorite" type="button" aria-label="Add to wishlist"><i class="fa-solid fa-heart"></i></button></div>
+              <div class="catalog-body">
+                <h2>Web Development (Beginner to Advanced)</h2>
+                <div class="instructor"><span class="instructor-avatar">JS</span>John Smith</div>
+                <div class="course-stats"><span class="rating">★ 4.9 (12k students)</span><span>12h</span></div>
+                <div class="progress"><span style="width:75%"></span></div>
+                <a class="enroll-button" href="course-detail.html">Enroll Now</a>
+              </div>
+            </article>
+
+            <article class="catalog-card" data-category="design">
+              <div class="catalog-art"><span>UI/UX</span><b class="free-badge">Free</b><button class="favorite" type="button" aria-label="Add to wishlist"><i class="fa-solid fa-heart"></i></button></div>
+              <div class="catalog-body">
+                <h2>UI/UX Design Fundamentals</h2>
+                <div class="instructor"><span class="instructor-avatar">SJ</span>Sarah Johnson</div>
+                <div class="course-stats"><span class="rating">★ 4.7 (9k students)</span><span>10h</span></div>
+                <div class="progress"><span style="width:60%"></span></div>
+                <a class="enroll-button" href="course-detail.html?course=uiux">Enroll Now</a>
+              </div>
+            </article>
+
+            <article class="catalog-card" data-category="data">
+              <div class="catalog-art"><span>DATA</span><b class="free-badge">Free</b><button class="favorite" type="button" aria-label="Add to wishlist"><i class="fa-solid fa-heart"></i></button></div>
+              <div class="catalog-body">
+                <h2>Data Science Essentials</h2>
+                <div class="instructor"><span class="instructor-avatar">MB</span>Mike Brown</div>
+                <div class="course-stats"><span class="rating">★ 4.7 (8k students)</span><span>14h</span></div>
+                <div class="progress"><span style="width:80%"></span></div>
+                <a class="enroll-button" href="course-detail.html?course=data-science">Enroll Now</a>
+              </div>
+            </article>
+
+            <article class="catalog-card" data-category="development">
+              <div class="catalog-art"><span>PYTHON</span><b class="free-badge">Free</b><button class="favorite" type="button" aria-label="Add to wishlist"><i class="fa-solid fa-heart"></i></button></div>
+              <div class="catalog-body">
+                <h2>Python Programming (for Everyone)</h2>
+                <div class="instructor"><span class="instructor-avatar">DW</span>David Wilson</div>
+                <div class="course-stats"><span class="rating">★ 4.8 (10k students)</span><span>16h</span></div>
+                <div class="progress"><span style="width:70%"></span></div>
+                <a class="enroll-button" href="course-detail.html?course=python">Enroll Now</a>
+              </div>
+            </article>
+
+            <article class="catalog-card" data-category="marketing">
+              <div class="catalog-art"><span>MARKETING</span><b class="free-badge">Free</b><button class="favorite" type="button" aria-label="Add to wishlist"><i class="fa-solid fa-heart"></i></button></div>
+              <div class="catalog-body">
+                <h2>Digital Marketing Basics</h2>
+                <div class="instructor"><span class="instructor-avatar">ED</span>Emily Davis</div>
+                <div class="course-stats"><span class="rating">★ 4.6 (7k students)</span><span>8h</span></div>
+                <div class="progress"><span style="width:65%"></span></div>
+                <a class="enroll-button" href="course-detail.html?course=digital-marketing">Enroll Now</a>
+              </div>
+            </article>
+
+            <article class="catalog-card" data-category="graphic">
+              <div class="catalog-art"><span>DESIGN</span><b class="free-badge">Free</b><button class="favorite" type="button" aria-label="Add to wishlist"><i class="fa-solid fa-heart"></i></button></div>
+              <div class="catalog-body">
+                <h2>Graphic Design Masterclass</h2>
+                <div class="instructor"><span class="instructor-avatar">JT</span>James Taylor</div>
+                <div class="course-stats"><span class="rating">★ 4.7 (6k students)</span><span>10h</span></div>
+                <div class="progress"><span style="width:70%"></span></div>
+                <a class="enroll-button" href="course-detail.html?course=graphic-design">Enroll Now</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const storedUser = JSON.parse(localStorage.getItem("techHomeUser") || "null");
+    const name = storedUser?.name?.trim() || "Student";
+    const firstName = name.split(/\s+/)[0];
+    const initials = name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+
+    document.querySelector("#dashboard-name").textContent = name;
+    document.querySelector("#profile-name").textContent = firstName;
+    document.querySelector("#profile-avatar").textContent = initials || "S";
+
+    const categoryButtons = document.querySelectorAll(".category");
+    const courseCards = document.querySelectorAll(".catalog-card");
+    const searchInput = document.querySelector(".catalog-search");
+
+    function filterCourses() {
+      const category = document.querySelector(".category.active").dataset.category;
+      const query = searchInput.value.trim().toLowerCase();
+
+      courseCards.forEach((card) => {
+        const matchesCategory = category === "all" || card.dataset.category === category;
+        const matchesSearch = card.textContent.toLowerCase().includes(query);
+        card.hidden = !(matchesCategory && matchesSearch);
+      });
+    }
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        categoryButtons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        filterCourses();
+      });
+    });
+
+    searchInput.addEventListener("input", filterCourses);
+
+    const progress = window.techHome.readProgress();
+    document.querySelectorAll(".favorite").forEach((button) => {
+      const card = button.closest(".catalog-card");
+      const courseKey = card.querySelector(".enroll-button").href.split("course=").at(-1) || "web-development";
+      button.classList.toggle("active", progress.wishlist.includes(courseKey));
+      button.style.color = button.classList.contains("active") ? "#ffcf47" : "#fff";
+      button.addEventListener("click", () => {
+        const active = window.techHome.toggleWishlist(courseKey);
+        button.classList.toggle("active", active);
+        button.style.color = active ? "#ffcf47" : "#fff";
+      });
+    });
+
+    document.querySelector("#reset-filters").addEventListener("click", () => {
+      document.querySelector(".category.active")?.classList.remove("active");
+      document.querySelector('.category[data-category="all"]').classList.add("active");
+      searchInput.value = "";
+      document.querySelectorAll(".catalog-select").forEach((select) => {
+        select.selectedIndex = 0;
+      });
+      filterCourses();
+    });
+
+  </script>
+</body>
+</html>

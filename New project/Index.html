@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech-Home - Upgrade Your Skills</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+      :root {
+        --ink: #17145d;
+        --muted: #5d5a83;
+        --purple: #5b31df;
+        --purple-dark: #4320c6;
+        --lavender: #f0edff;
+        --line: #ded9f6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 8% 88%, rgba(227, 214, 255, 0.72), transparent 26%),
+          radial-gradient(circle at 93% 12%, rgba(214, 205, 255, 0.62), transparent 24%), #f8f7ff;
+        font-family: Inter, ui-rounded, 'Segoe UI', Arial, sans-serif;
+      }
+
+      .page {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 24px 0 42px;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        height: 74px;
+        padding: 0 28px;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 12px 32px rgba(48, 34, 116, 0.08);
+        backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+
+      .brand-mark {
+        position: relative;
+        width: 30px;
+        height: 30px;
+      }
+
+      .brand-mark::before,
+      .brand-mark::after {
+        content: '';
+        position: absolute;
+        width: 15px;
+        height: 24px;
+        top: 3px;
+        border-radius: 10px 2px 10px 2px;
+        background: linear-gradient(145deg, #7946f3, #4227c5);
+        transform: rotate(-38deg);
+      }
+
+      .brand-mark::before {
+        left: 2px;
+      }
+
+      .brand-mark::after {
+        right: 2px;
+        transform: rotate(38deg) scaleX(-1);
+      }
+
+      .brand-mark span {
+        position: absolute;
+        z-index: 1;
+        left: 12px;
+        top: 7px;
+        width: 6px;
+        height: 22px;
+        border-radius: 6px;
+        background: #2d1aa8;
+        transform: rotate(-2deg);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        margin-left: 84px;
+      }
+
+      .nav-links a {
+        color: #4d4975;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:first-child {
+        color: var(--purple);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: auto;
+      }
+
+      .search {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 22px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-outline {
+        border-color: #cac2ef;
+        color: var(--purple);
+        background: #fff;
+      }
+
+      .button-primary {
+        color: #fff;
+        background: linear-gradient(135deg, #6d3be8, #4b25cf);
+        box-shadow: 0 10px 24px rgba(91, 49, 223, 0.26);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        min-height: 520px;
+        margin-top: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 24px;
+        background: linear-gradient(
+          100deg,
+          rgba(255, 255, 255, 0.96) 0%,
+          rgba(255, 255, 255, 0.9) 48%,
+          rgba(236, 231, 255, 0.62) 100%
+        );
+        box-shadow: 0 24px 70px rgba(65, 45, 144, 0.12);
+      }
+
+      .hero-copy {
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 70px 20px 70px 68px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        gap: 8px;
+        margin: 0 0 18px;
+        color: var(--purple);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: '';
+        width: 24px;
+        height: 3px;
+        border-radius: 999px;
+        background: var(--purple);
+      }
+
+      h1 {
+        max-width: 540px;
+        margin: 0;
+        font-size: clamp(46px, 5vw, 72px);
+        line-height: 0.98;
+        letter-spacing: -3.8px;
+      }
+
+      .hero-copy > p {
+        max-width: 490px;
+        margin: 24px 0 30px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.65;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero-actions .button {
+        min-height: 52px;
+        padding: 0 27px;
+      }
+
+      .play {
+        display: inline-grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        margin-right: 9px;
+        border-radius: 50%;
+        color: #fff;
+        background: var(--purple);
+        font-size: 10px;
+      }
+
+      .hero-art {
+        position: relative;
+        min-height: 520px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 72% 35%, rgba(150, 116, 255, 0.22), transparent 24%),
+          linear-gradient(145deg, rgba(243, 240, 255, 0.2), rgba(220, 213, 255, 0.8));
+      }
+
+      .hero-art img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 58% center;
+      }
+
+      .info-section {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .info-card {
+        padding: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 18px 45px rgba(65, 45, 144, 0.08);
+      }
+
+      .info-card i {
+        color: var(--purple);
+        font-size: 24px;
+      }
+
+      .info-card h2 {
+        margin: 12px 0 8px;
+        font-size: 20px;
+      }
+
+      .info-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-copy {
+          padding: 62px 42px 30px;
+        }
+
+        .hero-art {
+          min-height: 430px;
+        }
+
+        .info-section {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 580px) {
+        .page {
+          width: min(100% - 20px, 1180px);
+          padding-top: 10px;
+        }
+
+        .nav {
+          height: 64px;
+          padding: 0 16px;
+        }
+
+        .brand {
+          font-size: 17px;
+        }
+
+        .nav-actions .button {
+          display: none;
+        }
+
+        .hero {
+          margin-top: 12px;
+          border-radius: 18px;
+        }
+
+        .hero-copy {
+          padding: 46px 24px 24px;
+        }
+
+        h1 {
+          font-size: 43px;
+          letter-spacing: -2.5px;
+        }
+
+        .hero-copy > p {
+          font-size: 16px;
+        }
+
+        .hero-art {
+          min-height: 340px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="Index.html" aria-label="Tech-Home home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          Tech-Home
+        </a>
+
+        <div class="nav-links">
+          <a href="Index.html">Home</a>
+          <a href="catalog.html">Courses</a>
+          <a href="#about">About</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="nav-actions">
+          <button class="search" type="button" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+              <path
+                d="m16.5 16.5 4 4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <a class="button button-outline" href="login.html">Login</a>
+          <a class="button button-primary" href="signup.html">Sign Up</a>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Learn without limits</div>
+          <h1>Upgrade Your Skills With Tech-Home</h1>
+          <p>Access world-class courses, learn at your own pace, and build a brighter future.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="signup.html">Get Started Free</a>
+            <a class="button button-outline" href="catalog.html">
+              <span class="play" aria-hidden="true">&#9654;</span>
+              Explore Courses
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Student learning online">
+          <img
+            src="assets/purple-tech-learning-banner.png"
+            alt="Student learning online with a laptop"
+          />
+        </div>
+      </section>
+    </main>
+    <section class="info-section" aria-label="About Tech-Home">
+      <article class="info-card" id="about">
+        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+        <h2>Learn With Purpose</h2>
+        <p>Tech-Home offers practical courses, guided learning paths, and certificates designed for real-world skills.</p>
+      </article>
+      <article class="info-card" id="testimonials">
+        <i class="fa-solid fa-comments" aria-hidden="true"></i>
+        <h2>Learner Success</h2>
+        <p>Students use Tech-Home to build portfolios, prepare for exams, and advance their careers at their own pace.</p>
+      </article>
+      <article class="info-card" id="faq">
+        <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+        <h2>Start Anytime</h2>
+        <p>Create a free account, choose a course, track your progress, and take exams from one connected workspace.</p>
+      </article>
+    </section>
+    <script src="app.js"></script>
+  </body>
+</html>

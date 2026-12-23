@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Tech-Home</title>
+  <style>
+    :root {
+      --purple: #6036d9;
+      --purple-dark: #4320bd;
+      --ink: #201a59;
+      --muted: #686380;
+      --line: #ddd8ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(113, 78, 229, 0.14), transparent 25%),
+        radial-gradient(circle at 88% 84%, rgba(96, 54, 217, 0.12), transparent 27%),
+        #f5f3fc;
+      font-family: Inter, ui-rounded, "Segoe UI", Arial, sans-serif;
+    }
+
+    .signup-card {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      width: min(820px, 100%);
+      min-height: 510px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 28px 70px rgba(55, 36, 123, 0.17);
+    }
+
+    .brand-panel {
+      display: grid;
+      place-items: center;
+      padding: 48px 36px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.15), transparent 20%),
+        linear-gradient(145deg, #7250e8, #4020bc);
+      text-align: center;
+    }
+
+    .brand-panel svg {
+      width: 190px;
+      height: 170px;
+      filter: drop-shadow(0 18px 22px rgba(29, 15, 99, 0.28));
+    }
+
+    .brand-panel h2 {
+      margin: 18px 0 6px;
+      font-size: 25px;
+      letter-spacing: -0.7px;
+    }
+
+    .brand-panel p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+    }
+
+    .form-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 46px 58px;
+    }
+
+    .form-panel h1 {
+      margin: 0;
+      font-size: 29px;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      margin: 6px 0 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .field {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .field svg {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      color: #8c83b3;
+      transform: translateY(-50%);
+    }
+
+    .field input {
+      width: 100%;
+      height: 46px;
+      padding: 0 15px 0 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: #fbfaff;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(96, 54, 217, 0.12);
+    }
+
+    .submit-button {
+      width: 100%;
+      height: 48px;
+      margin-top: 4px;
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(135deg, #7042e9, #4d25cc);
+      box-shadow: 0 10px 24px rgba(96, 54, 217, 0.22);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(96, 54, 217, 0.28);
+    }
+
+    .login-link {
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .login-link a {
+      color: var(--purple);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: #766f91;
+      font-size: 12px;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 14px;
+      }
+
+      .signup-card {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-panel {
+        padding: 28px 24px;
+      }
+
+      .brand-panel svg {
+        width: 130px;
+        height: 110px;
+      }
+
+      .brand-panel h2 {
+        margin-top: 10px;
+      }
+
+      .form-panel {
+        padding: 34px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="signup-card">
+    <section class="brand-panel" aria-label="Tech-Home">
+      <div>
+        <svg viewBox="0 0 220 190" role="img" aria-label="Tech-Home learning logo">
+          <defs>
+            <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#a28aff"/>
+              <stop offset="1" stop-color="#6a46e3"/>
+            </linearGradient>
+            <filter id="logo-shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#29108f" flood-opacity=".35"/>
+            </filter>
+          </defs>
+          <g filter="url(#logo-shadow)">
+            <path d="M36 66 109 34l74 32-74 34-73-34Z" fill="url(#cap)"/>
+            <path d="M58 80v35c24 24 76 25 101 0V80l-50 23-51-23Z" fill="#8d70f5"/>
+            <path d="M50 78v43" stroke="#c3b4ff" stroke-width="7" stroke-linecap="round"/>
+            <path d="M50 119v16" stroke="#c3b4ff" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="50" cy="139" r="8" fill="#f1b834"/>
+            <path d="M130 91v39c15 8 32 8 48 0V91" fill="#9c82f7"/>
+            <path d="M148 67h30v48h-30z" fill="#fff" opacity=".94"/>
+            <path d="M154 73h18v16h-18z" fill="#f4bc39"/>
+            <path d="M163 68c10 0 18 8 18 18s-8 18-18 18-18-8-18-18 8-18 18-18Z" fill="#f5b92f"/>
+            <path d="M163 76v10l7 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M87 120h43v29H87z" fill="#f2efff"/>
+            <path d="M92 125h33v5H92zM92 135h25v4H92z" fill="#7960df"/>
+          </g>
+        </svg>
+        <h2>Tech-Home</h2>
+        <p>Learn Today. Lead Tomorrow.</p>
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <h1>Create Account!</h1>
+      <p class="subtitle">Join Tech-Home today, it's free!</p>
+
+      <form id="signup-form">
+        <label class="field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 21c1.4-5 3.9-7 8-7s6.6 2 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input type="text" name="name" placeholder="Full Name" aria-label="Full name" required>
+        </label>
+
+        <label class="field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input type="email" name="email" placeholder="Email Address" aria-label="Email address" required>
+        </label>
+
+        <label class="field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <input type="password" name="password" placeholder="Password" aria-label="Password" minlength="8" required>
+        </label>
+
+        <label class="field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <input type="password" name="confirm-password" placeholder="Confirm Password" aria-label="Confirm password" minlength="8" required>
+        </label>
+
+        <button class="submit-button" type="submit">Create Account</button>
+      </form>
+
+      <p class="login-link">Already have an account? <a href="login.html">Sign In</a></p>
+      <a class="back-link" href="Index.html">&larr; Back to homepage</a>
+    </section>
+  </main>
+  <script>
+    const signupForm = document.querySelector("#signup-form");
+
+    signupForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const password = signupForm.elements.password.value;
+      const confirmation = signupForm.elements["confirm-password"].value;
+
+      if (password !== confirmation) {
+        signupForm.elements["confirm-password"].setCustomValidity("Passwords do not match.");
+        signupForm.elements["confirm-password"].reportValidity();
+        return;
+      }
+
+      signupForm.elements["confirm-password"].setCustomValidity("");
+      const user = {
+        name: signupForm.elements.name.value.trim(),
+        email: signupForm.elements.email.value.trim()
+      };
+
+      localStorage.setItem("techHomeUser", JSON.stringify(user));
+      window.location.href = "dashboard.html";
+    });
+  </script>
+</body>
+</html>

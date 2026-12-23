@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Details - Tech-Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --purple: #6138d9;
+      --purple-dark: #4420bd;
+      --ink: #211b55;
+      --muted: #706b8d;
+      --line: #e5e0f3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f3f0fa;
+      font-family: Inter, ui-rounded, "Segoe UI", Arial, sans-serif;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 14px;
+      color: #fff;
+      background: linear-gradient(180deg, #6330e8, #4820c5, #35149f);
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(45, 15, 130, 0.2);
+    }
+
+    .logo {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .logo i {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 42px;
+    }
+
+    .logo h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #eee9ff;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .nav-link i {
+      width: 20px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .nav-link.active {
+      color: #fff;
+      background: linear-gradient(90deg, #9a52ef, #7d36df);
+      box-shadow: 0 5px 14px rgba(20, 0, 70, 0.22);
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .premium-card {
+      margin-top: auto;
+      padding: 14px 12px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #9c50ef, #7132d5);
+      text-align: center;
+    }
+
+    .premium-card i {
+      font-size: 30px;
+    }
+
+    .premium-card h3 {
+      margin: 8px 0 6px;
+      font-size: 15px;
+    }
+
+    .premium-card p {
+      margin: 0 0 10px;
+      color: #f0eaff;
+      font-size: 11px;
+    }
+
+    .premium-button {
+      display: block;
+      padding: 10px;
+      border-radius: 30px;
+      color: var(--purple);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 18px 22px 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      min-height: 70px;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      border: 1px solid #fff;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 30px rgba(53, 35, 119, 0.08);
+    }
+
+    .menu-button {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 10px;
+      color: var(--purple);
+      background: #f1edff;
+      font-size: 18px;
+    }
+
+    .welcome {
+      min-width: 210px;
+    }
+
+    .welcome small {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .module.completed {
+      border-color: #bcebd3;
+      background: #effbf5;
+    }
+
+    .welcome h1 {
+      margin: 2px 0 0;
+      font-size: 22px;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: #faf9fe;
+      font: inherit;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      font-weight: 750;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-button {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 11px;
+      color: #fff;
+      background: linear-gradient(135deg, #8051eb, #4a20c5);
+    }
+
+    .notification-count {
+      position: absolute;
+      top: -7px;
+      right: -5px;
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f13f67;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(135deg, #7851ed, #4520bd);
+      font-weight: 800;
+    }
+
+    .course-hero,
+    .panel,
+    .enrollment-card,
+    .stat-card {
+      border: 1px solid #fff;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(57, 38, 118, 0.08);
+    }
+
+    .course-hero {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border-radius: 18px;
+    }
+
+    .course-art {
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 75% 20%, rgba(107, 170, 255, 0.65), transparent 24%),
+        linear-gradient(135deg, #112b76, #2448aa);
+    }
+
+    .course-art i {
+      font-size: 92px;
+      color: #8bc7ff;
+    }
+
+    .course-summary {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 30px;
+    }
+
+    .category-badge {
+      width: fit-content;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      color: var(--purple);
+      background: #eee8ff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .course-summary h1 {
+      margin: 0;
+      font-size: clamp(30px, 3.6vw, 42px);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+    }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .course-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .course-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .course-action:hover,
+    .course-action.active {
+      color: var(--purple);
+      background: #f1edff;
+    }
+
+    .course-meta i {
+      color: var(--purple);
+    }
+
+    .instructor {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      font-size: 13px;
+    }
+
+    .instructor-avatar {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--purple);
+      font-weight: 800;
+    }
+
+    .course-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 16px;
+    }
+
+    .content-column {
+      display: grid;
+      gap: 16px;
+    }
+
+    .course-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(57, 38, 118, 0.08);
+    }
+
+    .course-tab {
+      flex: 1;
+      padding: 12px 10px;
+      border: 0;
+      border-radius: 10px;
+      color: #514b70;
+      background: transparent;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .course-tab.active {
+      color: #fff;
+      background: linear-gradient(135deg, #7d52ef, #4a20c4);
+    }
+
+    .panel {
+      padding: 22px;
+      border-radius: 16px;
+    }
+
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .learning-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .learning-list li {
+      display: flex;
+      gap: 8px;
+      color: #514b70;
+      font-size: 13px;
+    }
+
+    .learning-list i {
+      color: var(--purple);
+      margin-top: 2px;
+    }
+
+    .curriculum {
+      display: grid;
+      gap: 9px;
+    }
+
+    .module {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .module i {
+      color: var(--purple);
+    }
+
+    .module span {
+      margin-left: auto;
+      color: var(--purple);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .enrollment-card {
+      align-self: start;
+      padding: 22px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .price {
+      margin: 0 0 16px;
+      color: var(--purple);
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .enroll-button {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 10px;
+      color: #fff;
+      background: linear-gradient(135deg, #7d52ef, #4a20c4);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .enroll-button.enrolled {
+      background: #20b76a;
+    }
+
+    .enrollment-card p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+
+    .stat-card {
+      padding: 15px;
+      border-radius: 13px;
+      text-align: center;
+    }
+
+    .stat-card i {
+      color: var(--purple);
+      font-size: 20px;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .course-hero,
+      .course-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .enrollment-card {
+        order: -1;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .nav-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .premium-card {
+        display: none;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .search {
+        order: 3;
+        flex-basis: 100%;
+      }
+
+      .learning-list {
+        grid-template-columns: 1fr;
+      }
+
+      .course-tabs {
+        overflow-x: auto;
+      }
+
+      .course-tab {
+        min-width: 110px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-leaf"></i>
+        <h2>Tech-Home</h2>
+      </div>
+      <nav class="nav-menu" aria-label="Dashboard navigation">
+        <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="courses.html" class="nav-link"><i class="fa-solid fa-play"></i><span>My Courses</span></a>
+        <a href="catalog.html" class="nav-link active"><i class="fa-solid fa-grip"></i><span>Course Catalog</span></a>
+        <a href="exams.html" class="nav-link"><i class="fa-solid fa-clipboard-list"></i><span>Exams</span></a>
+        <a href="workspace.html?section=schedule" class="nav-link"><i class="fa-solid fa-calendar-days"></i><span>Schedule</span></a>
+        <a href="workspace.html?section=chat" class="nav-link"><i class="fa-solid fa-comment-dots"></i><span>Chat</span></a>
+        <a href="workspace.html?section=friends" class="nav-link"><i class="fa-solid fa-user-group"></i><span>Friends</span></a>
+        <a href="workspace.html?section=achievements" class="nav-link"><i class="fa-solid fa-trophy"></i><span>Achievements</span></a>
+        <a href="workspace.html?section=settings" class="nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a href="workspace.html?section=help" class="nav-link"><i class="fa-solid fa-circle-question"></i><span>Help</span></a>
+        <a href="Index.html" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+      </nav>
+      <div class="premium-card">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h3>Upgrade to Premium</h3>
+        <p>Unlock more features and get certified!</p>
+        <a href="workspace.html?section=premium" class="premium-button">Go Premium →</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" data-menu-toggle type="button" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+        <div class="welcome">
+          <small>Welcome back 👋</small>
+          <h1 id="dashboard-name">Student</h1>
+        </div>
+        <input class="search" type="search" placeholder="Search courses, exams here..." aria-label="Search courses">
+        <div class="header-actions">
+          <button class="icon-button" type="button" aria-label="Messages"><i class="fa-solid fa-message"></i></button>
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i><span class="notification-count">3</span>
+          </button>
+        </div>
+        <div class="profile">
+          <span class="avatar" id="profile-avatar">S</span>
+          <span id="profile-name">Student</span>
+        </div>
+      </header>
+
+      <section class="course-hero">
+        <div class="course-art" aria-label="Course illustration">
+          <i id="course-icon" class="fa-solid fa-laptop-code"></i>
+        </div>
+        <div class="course-summary">
+          <span class="category-badge" id="course-category">Programming</span>
+          <h1 id="course-title">Web Development (Beginner to Advanced)</h1>
+          <div class="course-meta">
+            <span><i class="fa-solid fa-star"></i> <span id="course-rating">4.8 (12k reviews)</span></span>
+            <span><i class="fa-solid fa-users"></i> <span id="course-students">100k+ students</span></span>
+            <span><i class="fa-solid fa-clock"></i> <span id="course-duration">48 hours</span></span>
+          </div>
+          <div class="course-actions">
+            <button class="course-action" id="wishlist-button" type="button"><i class="fa-solid fa-heart"></i>Add to Wishlist</button>
+            <button class="course-action" id="share-button" type="button"><i class="fa-solid fa-share-nodes"></i>Share</button>
+          </div>
+          <div class="instructor">
+            <span class="instructor-avatar" id="instructor-avatar">JS</span>
+            <span><strong id="instructor-name">John Smith</strong><br><span id="instructor-role">Senior Web Developer</span></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="course-layout">
+        <div class="content-column">
+          <nav class="course-tabs" aria-label="Course sections">
+            <button class="course-tab active" type="button" data-target="overview-panel">Overview</button>
+            <button class="course-tab" type="button" data-target="curriculum-panel">Curriculum</button>
+            <button class="course-tab" type="button" data-target="instructor-panel">Instructor</button>
+            <button class="course-tab" type="button" data-target="reviews-panel">Reviews</button>
+          </nav>
+
+          <section class="panel" id="overview-panel">
+            <h2><i class="fa-solid fa-book-open"></i> Course Description</h2>
+            <p id="course-description">Learn the fundamentals of web development from scratch. Build modern, responsive websites using HTML, CSS and JavaScript. This course is perfect for beginners who want to start their web development journey.</p>
+          </section>
+
+          <section class="panel" id="learning-panel">
+            <h2><i class="fa-solid fa-circle-check"></i> What You Will Learn</h2>
+            <ul class="learning-list" id="learning-list">
+              <li><i class="fa-solid fa-circle-check"></i>HTML fundamentals and structure</li>
+              <li><i class="fa-solid fa-circle-check"></i>CSS styling and responsive design</li>
+              <li><i class="fa-solid fa-circle-check"></i>JavaScript basics and DOM manipulation</li>
+              <li><i class="fa-solid fa-circle-check"></i>Build real-world projects</li>
+              <li><i class="fa-solid fa-circle-check"></i>Best practices in web development</li>
+            </ul>
+          </section>
+
+          <section class="panel" id="curriculum-panel">
+            <h2><i class="fa-solid fa-list-check"></i> Course Curriculum</h2>
+            <div class="curriculum" id="curriculum">
+              <button class="module" type="button" data-module="0"><i class="fa-solid fa-circle-play"></i>Module 1: Introduction to Web Development<span>3 Lessons</span></button>
+              <button class="module" type="button" data-module="1"><i class="fa-solid fa-circle-play"></i>Module 2: HTML Fundamentals<span>4 Lessons</span></button>
+              <button class="module" type="button" data-module="2"><i class="fa-solid fa-circle-play"></i>Module 3: CSS Fundamentals<span>4 Lessons</span></button>
+              <button class="module" type="button" data-module="3"><i class="fa-solid fa-circle-play"></i>Module 4: JavaScript Basics<span>4 Lessons</span></button>
+              <button class="module" type="button" data-module="4"><i class="fa-solid fa-circle-play"></i>Module 5: Practical Projects<span>2 Lessons</span></button>
+              <button class="module" type="button" data-module="5"><i class="fa-solid fa-circle-play"></i>Module 6: Final Assessment<span>1 Lesson</span></button>
+            </div>
+          </section>
+
+          <section class="panel" id="instructor-panel">
+            <h2><i class="fa-solid fa-user-tie"></i> Instructor</h2>
+            <p id="instructor-description">Learn from an experienced instructor with practical industry knowledge and a clear, step-by-step teaching style.</p>
+          </section>
+
+          <section class="panel" id="reviews-panel">
+            <h2><i class="fa-solid fa-star"></i> Student Reviews</h2>
+            <p>Students highlight the clear lessons, practical projects, and helpful pace of this course.</p>
+          </section>
+        </div>
+
+        <aside>
+          <div class="enrollment-card">
+            <p class="price">Free</p>
+            <button class="enroll-button" id="enroll-button" type="button">Enroll in Course</button>
+            <p>Get lifetime access to this course and earn a certificate.</p>
+          </div>
+        </aside>
+
+        <div class="stats">
+          <div class="stat-card"><i class="fa-solid fa-chart-simple"></i><strong id="stat-rating">4.8 Rating</strong></div>
+          <div class="stat-card"><i class="fa-solid fa-users"></i><strong id="stat-students">100k+ Students</strong></div>
+          <div class="stat-card"><i class="fa-solid fa-clock"></i><strong id="stat-duration">48 Hours</strong></div>
+          <div class="stat-card"><i class="fa-solid fa-award"></i><strong>Certificate</strong></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const storedUser = JSON.parse(localStorage.getItem("techHomeUser") || "null");
+    const name = storedUser?.name?.trim() || "Student";
+    const firstName = name.split(/\s+/)[0];
+    const initials = name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+
+    document.querySelector("#dashboard-name").textContent = name;
+    document.querySelector("#profile-name").textContent = firstName;
+    document.querySelector("#profile-avatar").textContent = initials || "S";
+
+    const courses = {
+      "web-development": {
+        category: "Programming",
+        title: "Web Development (Beginner to Advanced)",
+        icon: "fa-laptop-code",
+        rating: "4.8 (12k reviews)",
+        students: "100k+ students",
+        duration: "48 hours",
+        instructor: "John Smith",
+        initials: "JS",
+        role: "Senior Web Developer",
+        description: "Learn the fundamentals of web development from scratch. Build modern, responsive websites using HTML, CSS and JavaScript. This course is perfect for beginners who want to start their web development journey.",
+        outcomes: ["HTML fundamentals and structure", "CSS styling and responsive design", "JavaScript basics and DOM manipulation", "Build real-world projects", "Best practices in web development"],
+        modules: ["Introduction to Web Development", "HTML Fundamentals", "CSS Fundamentals", "JavaScript Basics", "Practical Projects", "Final Assessment"],
+        lessons: ["3 Lessons", "4 Lessons", "4 Lessons", "4 Lessons", "2 Lessons", "1 Lesson"]
+      },
+      uiux: {
+        category: "UI/UX Design",
+        title: "UI/UX Design Fundamentals",
+        icon: "fa-palette",
+        rating: "4.7 (9k reviews)",
+        students: "80k+ students",
+        duration: "10 hours",
+        instructor: "Sarah Johnson",
+        initials: "SJ",
+        role: "Product Designer",
+        description: "Learn how to research users, organize information, and create intuitive digital experiences. Build wireframes and polished interfaces using a practical, user-centered design process.",
+        outcomes: ["Understand user research and personas", "Create user flows and information architecture", "Design wireframes and prototypes", "Apply typography and color principles", "Test and improve interface designs"],
+        modules: ["Design Thinking", "User Research", "Information Architecture", "Wireframing", "Prototyping", "Usability Testing"],
+        lessons: ["3 Lessons", "4 Lessons", "3 Lessons", "4 Lessons", "3 Lessons", "2 Lessons"]
+      },
+      "data-science": {
+        category: "Data Science",
+        title: "Data Science Essentials",
+        icon: "fa-chart-column",
+        rating: "4.7 (8k reviews)",
+        students: "65k+ students",
+        duration: "14 hours",
+        instructor: "Mike Brown",
+        initials: "MB",
+        role: "Data Scientist",
+        description: "Explore the complete data science workflow, from cleaning and analyzing data to building useful visualizations and predictive models with practical examples.",
+        outcomes: ["Clean and prepare datasets", "Analyze data with Python", "Create clear data visualizations", "Understand statistical analysis", "Build introductory predictive models"],
+        modules: ["Data Science Foundations", "Python for Data Analysis", "Data Cleaning", "Exploratory Analysis", "Visualization", "Introductory Machine Learning"],
+        lessons: ["3 Lessons", "4 Lessons", "3 Lessons", "4 Lessons", "3 Lessons", "2 Lessons"]
+      },
+      python: {
+        category: "Programming",
+        title: "Python Programming (for Everyone)",
+        icon: "fa-code",
+        rating: "4.8 (10k reviews)",
+        students: "90k+ students",
+        duration: "16 hours",
+        instructor: "David Wilson",
+        initials: "DW",
+        role: "Python Developer",
+        description: "Start programming with Python through clear explanations and hands-on exercises. Learn core syntax, data structures, functions, files, and object-oriented programming.",
+        outcomes: ["Write and run Python programs", "Work with variables and data types", "Use lists, dictionaries, and loops", "Create reusable functions", "Build small projects with Python"],
+        modules: ["Python Basics", "Control Flow", "Data Structures", "Functions", "Files and Errors", "Object-Oriented Python"],
+        lessons: ["4 Lessons", "4 Lessons", "4 Lessons", "3 Lessons", "3 Lessons", "2 Lessons"]
+      },
+      "digital-marketing": {
+        category: "Digital Marketing",
+        title: "Digital Marketing Basics",
+        icon: "fa-bullhorn",
+        rating: "4.6 (7k reviews)",
+        students: "55k+ students",
+        duration: "8 hours",
+        instructor: "Emily Davis",
+        initials: "ED",
+        role: "Digital Marketing Strategist",
+        description: "Learn the foundations of digital marketing and build a practical strategy across search, social media, email, content, and analytics.",
+        outcomes: ["Plan a digital marketing strategy", "Create engaging content", "Understand SEO and paid advertising", "Build email campaigns", "Measure performance with analytics"],
+        modules: ["Marketing Foundations", "Content Marketing", "SEO Essentials", "Social Media Marketing", "Email Marketing", "Analytics and Reporting"],
+        lessons: ["2 Lessons", "3 Lessons", "3 Lessons", "3 Lessons", "2 Lessons", "2 Lessons"]
+      },
+      "graphic-design": {
+        category: "Graphic Design",
+        title: "Graphic Design Masterclass",
+        icon: "fa-bezier-curve",
+        rating: "4.7 (6k reviews)",
+        students: "48k+ students",
+        duration: "10 hours",
+        instructor: "James Taylor",
+        initials: "JT",
+        role: "Brand Designer",
+        description: "Master the visual design principles used to create strong brand identities, layouts, and digital artwork with a practical, project-focused approach.",
+        outcomes: ["Apply layout and composition principles", "Use color and typography effectively", "Create logos and brand assets", "Design posters and social graphics", "Build a polished design portfolio"],
+        modules: ["Design Fundamentals", "Color and Typography", "Composition and Layout", "Logo and Brand Design", "Digital Artwork", "Portfolio Project"],
+        lessons: ["3 Lessons", "4 Lessons", "3 Lessons", "3 Lessons", "3 Lessons", "2 Lessons"]
+      }
+    };
+
+    const courseKey = new URLSearchParams(window.location.search).get("course") || "web-development";
+    const course = courses[courseKey] || courses["web-development"];
+
+    document.title = `${course.title} - Tech-Home`;
+    document.querySelector("#course-category").textContent = course.category;
+    document.querySelector("#course-title").textContent = course.title;
+    document.querySelector("#course-icon").className = `fa-solid ${course.icon}`;
+    document.querySelector("#course-rating").textContent = course.rating;
+    document.querySelector("#course-students").textContent = course.students;
+    document.querySelector("#course-duration").textContent = course.duration;
+    document.querySelector("#instructor-avatar").textContent = course.initials;
+    document.querySelector("#instructor-name").textContent = course.instructor;
+    document.querySelector("#instructor-role").textContent = course.role;
+    document.querySelector("#course-description").textContent = course.description;
+    document.querySelector("#learning-list").innerHTML = course.outcomes.map((item) =>
+      `<li><i class="fa-solid fa-circle-check"></i>${item}</li>`
+    ).join("");
+    document.querySelector("#curriculum").innerHTML = course.modules.map((module, index) =>
+      `<button class="module" type="button" data-module="${index}"><i class="fa-solid fa-circle-play"></i>Module ${index + 1}: ${module}<span>${course.lessons[index]}</span></button>`
+    ).join("");
+    document.querySelector("#instructor-description").textContent =
+      `${course.instructor} is a ${course.role.toLowerCase()} who teaches practical skills through clear explanations and project-based lessons.`;
+    document.querySelector("#stat-rating").textContent = course.rating.split(" ")[0] + " Rating";
+    document.querySelector("#stat-students").textContent = course.students.replace(" students", " Students");
+    document.querySelector("#stat-duration").textContent = course.duration.replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+    const progress = window.techHome.readProgress();
+    const enrollButton = document.querySelector("#enroll-button");
+    const wishlistButton = document.querySelector("#wishlist-button");
+
+    if (progress.enrolled.includes(courseKey)) {
+      enrollButton.textContent = "Enrolled";
+      enrollButton.classList.add("enrolled");
+      enrollButton.disabled = true;
+    }
+
+    if (progress.wishlist.includes(courseKey)) {
+      wishlistButton.classList.add("active");
+    }
+
+    enrollButton.addEventListener("click", () => {
+      window.techHome.enroll(courseKey);
+      enrollButton.textContent = "Enrolled";
+      enrollButton.classList.add("enrolled");
+      enrollButton.disabled = true;
+    });
+
+    wishlistButton.addEventListener("click", (event) => {
+      const active = window.techHome.toggleWishlist(courseKey);
+      event.currentTarget.classList.toggle("active", active);
+    });
+
+    document.querySelector("#share-button").addEventListener("click", async (event) => {
+      const shareData = { title: course.title, text: `Learn ${course.title} on Tech-Home`, url: window.location.href };
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        event.currentTarget.innerHTML = '<i class="fa-solid fa-check"></i>Link Copied';
+      }
+    });
+
+    document.querySelectorAll(".course-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".course-tab").forEach((item) => item.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.target)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    function updateModuleProgress() {
+      const saved = progress.courseProgress[courseKey] || 0;
+      const completedModules = Math.min(course.modules.length, Math.floor(saved / (100 / course.modules.length)));
+      document.querySelectorAll(".module").forEach((module, index) => {
+        module.classList.toggle("completed", index < completedModules);
+      });
+    }
+
+    document.querySelectorAll(".module").forEach((module) => {
+      module.addEventListener("click", () => {
+        const index = Number(module.dataset.module);
+        const value = Math.round(((index + 1) / course.modules.length) * 100);
+        window.techHome.setCourseProgress(courseKey, value);
+        progress.courseProgress[courseKey] = value;
+        updateModuleProgress();
+      });
+    });
+
+    updateModuleProgress();
+  </script>
+</body>
+</html>

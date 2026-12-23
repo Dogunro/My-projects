@@ -1,0 +1,291 @@
+:root {
+  --primary-color: #44209b;
+  --secondary-color: #7138d8;
+  --background-color: #f2ecff;
+  --text-color: #19162a;
+  --header-border-color: #dee2e6;
+  --button-background-color: #f8f7fc;
+  --button-text-color: #44209b;
+  --button-border-color: #7138d8;
+  --button-hover-background-color: #44209b;
+  --button-hover-text-color: #ffffff;
+  --secondary-text-color: #777487;
+  --success-green-color: #20b779;
+  --dark-purple-color: #17145d;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter Tight', sans-serif;
+  background-color: #f2ecff;
+  padding: 5px 200px;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  height: 50px;
+  background-color: white;
+  border-radius: 20px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.tech-home {
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.login-button {
+  background-color: #f8f7fc;
+  color: #44209b;
+  border: 1px solid #7138d8;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 20px;
+  font-family: 'Inter Tight', sans-serif;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.signup-button {
+  background-color: #44209b;
+  color: white;
+  border: 1px solid #44209b;
+  font-size: 16px;
+  padding: 10px 20px;
+  font-family: 'Inter Tight', sans-serif;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.button-container {
+  display: flex;
+  gap: 20px;
+}
+
+.button-heading {
+  display: flex;
+  gap: 30px;
+}
+
+.home {
+  color: var(--primary-color);
+  font-size: 1rem;
+}
+
+.courses {
+  font-size: 1rem;
+}
+
+.courses:hover {
+  color: var(--secondary-color);
+}
+
+.about {
+  font-size: 1rem;
+}
+
+.about:hover {
+  color: var(--secondary-color);
+}
+
+.testimonials {
+  font-size: 1rem;
+}
+
+.testimonials:hover {
+  color: var(--secondary-color);
+}
+
+.faq {
+  font-size: 1rem;
+}
+
+.faq:hover {
+  color: var(--secondary-color);
+}
+
+.second-body {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.first-heading {
+  color: #7138d8;
+  font-size: 1rem;
+}
+
+.second-heading {
+  color: var(--dark-purple-color);
+  font-size: 3rem;
+  font-weight: bolder;
+}
+
+.home-paragraph {
+  color: var(--dark-purple-color);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.get-started {
+  background-color: var(--primary-color);
+  color: var(--button-hover-text-color);
+  font-size: 1.2rem;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.explore-course {
+  color: var(--primary-color);
+  background-color: white;
+  border: var(--primary-color) 1px solid;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 15px 30px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.button-div {
+  display: flex;
+  gap: 30px;
+}
+
+.image-1 {
+  height: 22rem;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.image-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.login-page {
+  padding: 0;
+  background: #f2ecff;
+}
+
+.account-main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.create-div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 56rem);
+  min-height: 31rem;
+  overflow: hidden;
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 1.25rem 3rem rgba(68, 32, 155, 0.18);
+}
+
+.blue {
+  min-width: 0;
+  background: var(--primary-color);
+}
+
+.account-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.account-div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.5rem;
+  background: white;
+  color: var(--dark-purple-color);
+}
+
+.account-div h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.account-div p {
+  margin: 0.35rem 0 1.75rem;
+  color: var(--secondary-text-color);
+}
+
+.input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.account-button {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d9d4e8;
+  border-radius: 1.25rem;
+  background: white;
+  color: var(--text-color);
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.account-button:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(113, 56, 216, 0.14);
+}
+
+.account-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.9rem 1.25rem;
+  border: none;
+  border-radius: 1.25rem;
+  background: var(--primary-color);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-submit:hover {
+  background: var(--secondary-color);
+}
+
+@media (max-width: 760px) {
+  .account-main {
+    padding: 1rem;
+  }
+
+  .create-div {
+    grid-template-columns: 1fr;
+  }
+
+  .blue {
+    max-height: 15rem;
+  }
+
+  .account-logo {
+    object-position: center 48%;
+  }
+
+  .account-div {
+    padding: 2rem;
+  }
+}

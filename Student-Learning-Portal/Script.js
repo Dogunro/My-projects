@@ -1,0 +1,3 @@
+function callElement() {
+  alert('Loading......');
+}

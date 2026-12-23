@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Development Quiz - Tech-Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --purple: #6138d9;
+      --purple-dark: #4420bd;
+      --ink: #211b55;
+      --muted: #706b8d;
+      --line: #e5e0f3;
+      --green: #20b76a;
+      --orange: #f2a900;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f3f0fa;
+      font-family: Inter, ui-rounded, "Segoe UI", Arial, sans-serif;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 14px;
+      color: #fff;
+      background: linear-gradient(180deg, #6330e8, #4820c5, #35149f);
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(45, 15, 130, 0.2);
+    }
+
+    .logo {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .logo i {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 42px;
+    }
+
+    .logo h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #eee9ff;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .nav-link i {
+      width: 20px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .nav-link.active {
+      color: #fff;
+      background: linear-gradient(90deg, #9a52ef, #7d36df);
+      box-shadow: 0 5px 14px rgba(20, 0, 70, 0.22);
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .premium-card {
+      margin-top: auto;
+      padding: 14px 12px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #9c50ef, #7132d5);
+      text-align: center;
+    }
+
+    .premium-card i {
+      font-size: 30px;
+    }
+
+    .premium-card h3 {
+      margin: 8px 0 6px;
+      font-size: 15px;
+    }
+
+    .premium-card p {
+      margin: 0 0 10px;
+      color: #f0eaff;
+      font-size: 11px;
+    }
+
+    .premium-button {
+      display: block;
+      padding: 10px;
+      border-radius: 30px;
+      color: var(--purple);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 18px 22px 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      min-height: 70px;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      border: 1px solid #fff;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 30px rgba(53, 35, 119, 0.08);
+    }
+
+    .menu-button,
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 11px;
+    }
+
+    .menu-button {
+      color: var(--purple);
+      background: #f1edff;
+      font-size: 18px;
+    }
+
+    .welcome {
+      min-width: 210px;
+    }
+
+    .welcome small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .welcome h1 {
+      margin: 2px 0 0;
+      font-size: 22px;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: #faf9fe;
+      font: inherit;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-button {
+      position: relative;
+      color: #fff;
+      background: linear-gradient(135deg, #8051eb, #4a20c5);
+    }
+
+    .notification-count {
+      position: absolute;
+      top: -7px;
+      right: -5px;
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f13f67;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      font-weight: 750;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(135deg, #7851ed, #4520bd);
+      font-weight: 800;
+    }
+
+    .exam-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 16px;
+      padding: 18px 22px;
+      border: 1px solid #fff;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(57, 38, 118, 0.08);
+    }
+
+    .exam-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .exam-title-icon {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      color: #fff;
+      background: linear-gradient(135deg, #8051eb, #4a20c5);
+      font-size: 24px;
+    }
+
+    .exam-title h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: -0.8px;
+    }
+
+    .exam-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .timer {
+      min-width: 180px;
+      text-align: right;
+    }
+
+    .timer-label {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .timer-label i {
+      color: var(--purple);
+      font-size: 20px;
+    }
+
+    .timer-value {
+      display: block;
+      margin-top: 2px;
+      color: var(--purple);
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .timer-track {
+      height: 6px;
+      margin-top: 8px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #e6e0f5;
+    }
+
+    .timer-track span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--purple);
+      transition: width 1s linear;
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 16px;
+    }
+
+    .question-card,
+    .navigator,
+    .exam-info {
+      border: 1px solid #fff;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(57, 38, 118, 0.08);
+    }
+
+    .question-card {
+      padding: 22px;
+      border-radius: 16px;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .question-number,
+    .points {
+      padding: 7px 12px;
+      border-radius: 99px;
+      color: #fff;
+      background: var(--purple);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .points {
+      color: var(--purple);
+      background: #eee8ff;
+    }
+
+    .question-card h2 {
+      margin: 0 0 18px;
+      font-size: 25px;
+      line-height: 1.25;
+    }
+
+    .answers {
+      display: grid;
+      gap: 10px;
+    }
+
+    .answer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .answer:hover {
+      border-color: #b9a8ed;
+      background: #faf8ff;
+    }
+
+    .answer.selected {
+      border-color: var(--purple);
+      background: #eee8ff;
+    }
+
+    .answer input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--purple);
+    }
+
+    .answer span {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .review-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      color: #514b70;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .review-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--orange);
+    }
+
+    .question-controls {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+      padding: 16px 20px;
+      border: 1px solid #fff;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(57, 38, 118, 0.08);
+    }
+
+    .nav-button,
+    .submit-button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-button {
+      color: var(--purple);
+      background: #eee8ff;
+    }
+
+    .nav-button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .submit-button {
+      color: #fff;
+      background: linear-gradient(135deg, #7d52ef, #4a20c4);
+    }
+
+    .progress-area {
+      text-align: center;
+    }
+
+    .progress-label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #e6e0f5;
+    }
+
+    .progress-track span {
+      display: block;
+      width: 5%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--purple);
+      transition: width 0.25s ease;
+    }
+
+    .sidebar-column {
+      display: grid;
+      align-content: start;
+      gap: 16px;
+    }
+
+    .navigator,
+    .exam-info {
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    .navigator h2,
+    .exam-info h2 {
+      margin: 0 0 12px;
+      padding: 11px;
+      border-radius: 10px;
+      color: #fff;
+      background: linear-gradient(135deg, #8051eb, #4a20c5);
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .question-dot {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .question-dot.current {
+      color: #fff;
+      border-color: var(--purple);
+      background: var(--purple);
+    }
+
+    .question-dot.answered {
+      color: #fff;
+      border-color: var(--green);
+      background: var(--green);
+    }
+
+    .question-dot.review {
+      color: #fff;
+      border-color: var(--orange);
+      background: var(--orange);
+    }
+
+    .legend {
+      display: grid;
+      gap: 7px;
+      margin-top: 14px;
+      color: #514b70;
+      font-size: 11px;
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend i {
+      width: 12px;
+      height: 12px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .legend .current i {
+      border-color: var(--purple);
+      background: var(--purple);
+    }
+
+    .legend .answered i {
+      border-color: var(--green);
+      background: var(--green);
+    }
+
+    .legend .review i {
+      border-color: var(--orange);
+      background: var(--orange);
+    }
+
+    .exam-info dl {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .exam-info dt {
+      color: var(--muted);
+    }
+
+    .exam-info dd {
+      margin: 0;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    @media (max-width: 1050px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-column {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .nav-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .premium-card {
+        display: none;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .search {
+        order: 3;
+        flex-basis: 100%;
+      }
+
+      .exam-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .timer {
+        width: 100%;
+        text-align: left;
+      }
+
+      .timer-label {
+        justify-content: flex-start;
+      }
+
+      .question-card h2 {
+        font-size: 21px;
+      }
+
+      .question-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .progress-area {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+
+      .sidebar-column {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-leaf"></i>
+        <h2>Tech-Home</h2>
+      </div>
+      <nav class="nav-menu" aria-label="Dashboard navigation">
+        <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="courses.html" class="nav-link"><i class="fa-solid fa-play"></i><span>My Courses</span></a>
+        <a href="catalog.html" class="nav-link"><i class="fa-solid fa-grip"></i><span>Course Catalog</span></a>
+        <a href="exams.html" class="nav-link active"><i class="fa-solid fa-clipboard-list"></i><span>Exams</span></a>
+        <a href="workspace.html?section=schedule" class="nav-link"><i class="fa-solid fa-calendar-days"></i><span>Schedule</span></a>
+        <a href="workspace.html?section=chat" class="nav-link"><i class="fa-solid fa-comment-dots"></i><span>Chat</span></a>
+        <a href="workspace.html?section=friends" class="nav-link"><i class="fa-solid fa-user-group"></i><span>Friends</span></a>
+        <a href="workspace.html?section=achievements" class="nav-link"><i class="fa-solid fa-trophy"></i><span>Achievements</span></a>
+        <a href="workspace.html?section=settings" class="nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a href="workspace.html?section=help" class="nav-link"><i class="fa-solid fa-circle-question"></i><span>Help</span></a>
+        <a href="Index.html" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+      </nav>
+      <div class="premium-card">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h3>Upgrade to Premium</h3>
+        <p>Unlock more features and get certified!</p>
+        <a href="workspace.html?section=premium" class="premium-button">Go Premium →</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" data-menu-toggle type="button" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+        <div class="welcome">
+          <small>Welcome back 👋</small>
+          <h1 id="dashboard-name">Student</h1>
+        </div>
+        <input class="search" type="search" placeholder="Search courses, exams here..." aria-label="Search exams">
+        <div class="header-actions">
+          <button class="icon-button" type="button" aria-label="Messages"><i class="fa-solid fa-message"></i></button>
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i><span class="notification-count">3</span>
+          </button>
+        </div>
+        <div class="profile">
+          <span class="avatar" id="profile-avatar">S</span>
+          <span id="profile-name">Student</span>
+        </div>
+      </header>
+
+      <section class="exam-heading">
+        <div class="exam-title">
+          <span class="exam-title-icon"><i class="fa-solid fa-clipboard-check"></i></span>
+          <div>
+            <h1>Web Development Quiz</h1>
+            <p>Answer all questions carefully. You have 30 minutes to complete this exam.</p>
+          </div>
+        </div>
+        <div class="timer">
+          <span class="timer-label"><i class="fa-solid fa-clock"></i>Time Remaining</span>
+          <strong class="timer-value" id="timer">30:00</strong>
+          <div class="timer-track"><span id="timer-progress"></span></div>
+        </div>
+      </section>
+
+      <div class="quiz-layout">
+        <div>
+          <section class="question-card">
+            <div class="question-meta">
+              <span class="question-number" id="question-number">Question 1 of 20</span>
+              <span class="points">1 Point</span>
+            </div>
+            <h2 id="question-text"></h2>
+            <div class="answers" id="answers"></div>
+            <label class="review-row">
+              <input type="checkbox" id="review-checkbox">
+              <span>Mark for Review</span>
+            </label>
+          </section>
+
+          <div class="question-controls">
+            <button class="nav-button" id="previous-button" type="button"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+            <div class="progress-area">
+              <span class="progress-label" id="progress-label">Question 1 of 20</span>
+              <div class="progress-track"><span id="progress-bar"></span></div>
+            </div>
+            <button class="submit-button" id="next-button" type="button">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <aside class="sidebar-column">
+          <section class="navigator">
+            <h2>Question Navigator</h2>
+            <div class="question-grid" id="question-grid"></div>
+            <div class="legend">
+              <span class="current"><i></i>Current</span>
+              <span><i></i>Not Answered</span>
+              <span class="answered"><i></i>Answered</span>
+              <span class="review"><i></i>Marked for Review</span>
+            </div>
+          </section>
+
+          <section class="exam-info">
+            <h2>Exam Info</h2>
+            <dl>
+              <dt>Total Questions:</dt><dd>20</dd>
+              <dt>Time Limit:</dt><dd>30 Minutes</dd>
+              <dt>Passing Score:</dt><dd>70%</dd>
+              <dt>Answered:</dt><dd id="answered-count">0 / 20</dd>
+            </dl>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const questions = [
+      { text: "Which HTML tag is used to create a heading?", options: ["<heading>", "<h1>", "<head>", "<title>"], answer: 1 },
+      { text: "Which CSS property changes text color?", options: ["font-style", "color", "text-color", "background"], answer: 1 },
+      { text: "Which JavaScript keyword declares a block-scoped variable?", options: ["var", "let", "define", "static"], answer: 1 },
+      { text: "What does HTML stand for?", options: ["High Text Machine Language", "HyperText Markup Language", "Home Tool Markup Language", "Hyperlink Text Management Language"], answer: 1 },
+      { text: "Which attribute provides alternative text for an image?", options: ["title", "src", "alt", "description"], answer: 2 },
+      { text: "Which CSS display value creates a flexible layout?", options: ["grid", "block", "flex", "inline"], answer: 2 },
+      { text: "Which method adds an item to the end of an array?", options: ["push()", "append()", "add()", "insert()"], answer: 0 },
+      { text: "Which HTML element is used to create a hyperlink?", options: ["<link>", "<a>", "<href>", "<url>"], answer: 1 },
+      { text: "Which selector targets an element with the class 'card'?", options: ["#card", ".card", "card", "*card"], answer: 1 },
+      { text: "Which JavaScript operator checks value and type?", options: ["==", "!=", "=", "==="], answer: 3 },
+      { text: "Which CSS property controls the spacing outside an element?", options: ["padding", "margin", "border", "gap"], answer: 1 },
+      { text: "What is the purpose of the DOM?", options: ["Store images", "Represent a page as objects", "Compile CSS", "Host a server"], answer: 1 },
+      { text: "Which HTML element contains the visible page content?", options: ["<head>", "<meta>", "<body>", "<html>"], answer: 2 },
+      { text: "Which function displays a message in the browser console?", options: ["console.log()", "print()", "alert()", "write()"], answer: 0 },
+      { text: "Which CSS feature makes a layout responsive?", options: ["Media queries", "Float", "Fixed width", "Position"], answer: 0 },
+      { text: "Which HTML tag creates an unordered list?", options: ["<ol>", "<ul>", "<li>", "<list>"], answer: 1 },
+      { text: "Which event fires when a user clicks an element?", options: ["hover", "submit", "click", "change"], answer: 2 },
+      { text: "Which CSS unit is relative to the root font size?", options: ["px", "em", "rem", "%"], answer: 2 },
+      { text: "Which JavaScript method selects one element by CSS selector?", options: ["querySelector()", "getElements()", "select()", "find()"], answer: 0 },
+      { text: "Which tag is used to include JavaScript in HTML?", options: ["<js>", "<javascript>", "<script>", "<code>"], answer: 2 }
+    ];
+
+    const storedUser = JSON.parse(localStorage.getItem("techHomeUser") || "null");
+    const name = storedUser?.name?.trim() || "Student";
+    const firstName = name.split(/\s+/)[0];
+    const initials = name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+    document.querySelector("#dashboard-name").textContent = name;
+    document.querySelector("#profile-name").textContent = firstName;
+    document.querySelector("#profile-avatar").textContent = initials || "S";
+
+    const sessionKey = "techHomeExamSession";
+    const savedSession = JSON.parse(localStorage.getItem(sessionKey) || "null");
+    const answers = savedSession?.answers || Array(questions.length).fill(null);
+    const review = savedSession?.review || Array(questions.length).fill(false);
+    let currentQuestion = savedSession?.currentQuestion || 0;
+    let remainingSeconds = savedSession?.remainingSeconds ?? 30 * 60;
+
+    const questionNumber = document.querySelector("#question-number");
+    const questionText = document.querySelector("#question-text");
+    const answersContainer = document.querySelector("#answers");
+    const reviewCheckbox = document.querySelector("#review-checkbox");
+    const previousButton = document.querySelector("#previous-button");
+    const nextButton = document.querySelector("#next-button");
+    const questionGrid = document.querySelector("#question-grid");
+    const progressBar = document.querySelector("#progress-bar");
+    const progressLabel = document.querySelector("#progress-label");
+
+    function renderQuestion() {
+      const question = questions[currentQuestion];
+      questionNumber.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+      progressLabel.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+      questionText.textContent = question.text;
+      reviewCheckbox.checked = review[currentQuestion];
+      answersContainer.replaceChildren();
+      question.options.forEach((option, index) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        const text = document.createElement("span");
+
+        label.className = `answer ${answers[currentQuestion] === index ? "selected" : ""}`;
+        input.type = "radio";
+        input.name = "answer";
+        input.value = String(index);
+        input.checked = answers[currentQuestion] === index;
+        text.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+
+        label.append(input, text);
+        answersContainer.append(label);
+      });
+
+      answersContainer.querySelectorAll("input").forEach((input) => {
+        input.addEventListener("change", () => {
+          answers[currentQuestion] = Number(input.value);
+          renderQuestion();
+          renderNavigator();
+        });
+      });
+
+      previousButton.disabled = currentQuestion === 0;
+      nextButton.innerHTML = currentQuestion === questions.length - 1
+        ? 'Submit Exam <i class="fa-solid fa-check"></i>'
+        : 'Next Question <i class="fa-solid fa-arrow-right"></i>';
+      progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+      renderNavigator();
+      saveSession();
+    }
+
+    function saveSession() {
+      localStorage.setItem(sessionKey, JSON.stringify({
+        answers,
+        review,
+        currentQuestion,
+        remainingSeconds
+      }));
+    }
+
+    function renderNavigator() {
+      questionGrid.innerHTML = questions.map((_, index) => {
+        let state = "";
+        if (index === currentQuestion) state = "current";
+        else if (review[index]) state = "review";
+        else if (answers[index] !== null) state = "answered";
+        return `<button class="question-dot ${state}" type="button" data-question="${index}" aria-label="Go to question ${index + 1}">${index + 1}</button>`;
+      }).join("");
+
+      questionGrid.querySelectorAll(".question-dot").forEach((button) => {
+        button.addEventListener("click", () => {
+          currentQuestion = Number(button.dataset.question);
+          renderQuestion();
+        });
+      });
+
+      document.querySelector("#answered-count").textContent =
+        `${answers.filter((answer) => answer !== null).length} / ${questions.length}`;
+      saveSession();
+    }
+
+    reviewCheckbox.addEventListener("change", () => {
+      review[currentQuestion] = reviewCheckbox.checked;
+      renderNavigator();
+      saveSession();
+    });
+
+    previousButton.addEventListener("click", () => {
+      if (currentQuestion > 0) {
+        currentQuestion -= 1;
+        renderQuestion();
+      }
+    });
+
+    function submitExam() {
+      const correctAnswers = answers.reduce((total, answer, index) =>
+        total + (answer === questions[index].answer ? 1 : 0), 0
+      );
+      const percentage = Math.round((correctAnswers / questions.length) * 100);
+      const skippedAnswers = answers.filter((answer) => answer === null).length;
+      const elapsedSeconds = (30 * 60) - remainingSeconds;
+      window.techHome.saveExamResult({
+        course: "web-development",
+        score: correctAnswers,
+        total: questions.length,
+        percentage,
+        incorrect: questions.length - correctAnswers - skippedAnswers,
+        skipped: skippedAnswers,
+        elapsedSeconds
+      });
+      localStorage.removeItem(sessionKey);
+      window.location.href = "exam-results.html";
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion += 1;
+        renderQuestion();
+      } else {
+        submitExam();
+      }
+    });
+
+    function updateTimer() {
+      const minutes = Math.floor(remainingSeconds / 60);
+      const seconds = remainingSeconds % 60;
+      document.querySelector("#timer").textContent =
+        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      document.querySelector("#timer-progress").style.width =
+        `${(remainingSeconds / (30 * 60)) * 100}%`;
+
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        submitExam();
+        return;
+      }
+      remainingSeconds -= 1;
+      saveSession();
+    }
+
+    const timerInterval = setInterval(updateTimer, 1000);
+    renderQuestion();
+  </script>
+</body>
+</html>

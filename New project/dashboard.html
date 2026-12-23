@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Tech-Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --purple: #6138d9;
+      --purple-dark: #4420bd;
+      --ink: #211b55;
+      --muted: #706b8d;
+      --surface: #f7f5fc;
+      --line: #e5e0f3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f3f0fa;
+      font-family: Inter, ui-rounded, "Segoe UI", Arial, sans-serif;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 14px;
+      color: #fff;
+      background: linear-gradient(180deg, #6330e8, #4820c5, #35149f);
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(45, 15, 130, 0.2);
+    }
+
+    .logo {
+      margin-bottom: 24px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .logo i {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 42px;
+    }
+
+    .logo h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #eee9ff;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .nav-link i {
+      width: 20px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .nav-link.active {
+      color: #fff;
+      background: linear-gradient(90deg, #9a52ef, #7d36df);
+      box-shadow: 0 5px 14px rgba(20, 0, 70, 0.22);
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateX(3px);
+    }
+
+    .premium-card {
+      margin-top: auto;
+      margin-bottom: 5px;
+      padding: 14px 12px;
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(145deg, #9c50ef, #7132d5);
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(20, 0, 80, 0.2);
+    }
+
+    .premium-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 68px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .premium-image i {
+      color: #ffcf47;
+      font-size: 35px;
+    }
+
+    .premium-image i:first-child {
+      color: #292080;
+      font-size: 42px;
+    }
+
+    .premium-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .premium-card p {
+      margin: 0 0 12px;
+      color: #f0eaff;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .premium-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 8px;
+      border-radius: 30px;
+      color: #4a24c2;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .premium-button:hover {
+      background: #eee5ff;
+      transform: translateY(-2px);
+    }
+
+    .main {
+      min-width: 0;
+      padding: 18px 22px 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      min-height: 70px;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      border: 1px solid #fff;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 30px rgba(53, 35, 119, 0.08);
+    }
+
+    .welcome {
+      min-width: 210px;
+    }
+
+    .welcome small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .welcome h1 {
+      margin: 2px 0 0;
+      font-size: 22px;
+      letter-spacing: -0.6px;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: #faf9fe;
+      font: inherit;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      font-weight: 750;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(135deg, #7851ed, #4520bd);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 14px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .section-title a {
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .course-card,
+    .stat-card,
+    .exam-card,
+    .achievement-card,
+    .motivation {
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(57, 38, 118, 0.08);
+    }
+
+    .course-card {
+      overflow: hidden;
+      border-radius: 17px;
+    }
+
+    .course-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 118px;
+      color: #fff;
+      font-size: 28px;
+      font-weight: 800;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.25), transparent 22%),
+        linear-gradient(135deg, #223c98, #7441e9);
+    }
+
+    .course-art::before,
+    .course-art::after {
+      content: "";
+      position: absolute;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 20px rgba(16, 12, 81, 0.22);
+      transform: rotate(-5deg);
+    }
+
+    .course-art::before {
+      width: 95px;
+      height: 58px;
+      left: 28px;
+      top: 29px;
+      border: 5px solid rgba(95, 194, 255, 0.55);
+      background: #142b72;
+    }
+
+    .course-art::after {
+      width: 70px;
+      height: 42px;
+      right: 26px;
+      bottom: 20px;
+      background: rgba(157, 120, 255, 0.48);
+      transform: rotate(8deg);
+    }
+
+    .course-art span {
+      position: relative;
+      z-index: 2;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(8, 16, 70, 0.65);
+      box-shadow: 0 8px 18px rgba(8, 10, 53, 0.25);
+      letter-spacing: 0.5px;
+    }
+
+    .course-card:nth-child(2) .course-art {
+      background: linear-gradient(135deg, #ef9b43, #6331d8);
+    }
+
+    .course-card:nth-child(3) .course-art {
+      background: linear-gradient(135deg, #313bb5, #2f9bd4);
+    }
+
+    .course-content {
+      padding: 15px;
+    }
+
+    .course-content h3 {
+      min-height: 38px;
+      margin: 0 0 12px;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .course-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress {
+      height: 7px;
+      margin-top: 13px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #ece8f7;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #7848ed, #5121cf);
+    }
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.72fr 0.94fr 0.94fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .stat-card,
+    .exam-card,
+    .achievement-card {
+      border-radius: 17px;
+      padding: 17px;
+    }
+
+    .stat-card h2,
+    .achievement-card h2 {
+      margin: 0 0 18px;
+      font-size: 17px;
+    }
+
+    .chart {
+      height: 154px;
+      padding-top: 8px;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .metric {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 0;
+      border-bottom: 1px solid #eeeaf7;
+    }
+
+    .metric:last-child {
+      border-bottom: 0;
+    }
+
+    .metric-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      color: var(--purple);
+      background: #eee8ff;
+      font-size: 17px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .metric small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .exam-card {
+      color: #fff;
+      background: linear-gradient(145deg, #6e43e6, #3e1cb6);
+    }
+
+    .exam-card h2 {
+      margin: 8px 0 7px;
+      font-size: 20px;
+    }
+
+    .exam-card p {
+      margin: 0 0 20px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .countdown div {
+      padding: 10px 4px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.13);
+      text-align: center;
+    }
+
+    .countdown strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .countdown small {
+      font-size: 9px;
+    }
+
+    .exam-card button,
+    .exam-card a,
+    .motivation a {
+      width: 100%;
+      padding: 11px;
+      border: 0;
+      border-radius: 10px;
+      color: var(--purple);
+      background: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .achievements {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .achievement {
+      padding: 14px 8px;
+      border-radius: 12px;
+      background: #f7f4ff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .achievement span {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 24px;
+    }
+
+    .motivation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 22px;
+      padding: 24px 28px;
+      border-radius: 18px;
+      color: #fff;
+      background: linear-gradient(120deg, #653de0, #4420c0);
+    }
+
+    .motivation h2 {
+      margin: 0 0 5px;
+      font-size: 22px;
+    }
+
+    .motivation p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 13px;
+    }
+
+    .motivation a {
+      width: auto;
+      padding: 12px 22px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1050px) {
+      .course-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .lower-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .achievement-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 1220px) and (min-width: 1051px) {
+      .lower-grid {
+        grid-template-columns: 1fr 0.75fr 1fr;
+      }
+
+      .achievement-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .sidebar {
+        width: 210px;
+        padding: 15px 12px;
+      }
+
+      .nav-link {
+        padding: 11px 10px;
+        font-size: 13px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .search {
+        order: 3;
+        flex-basis: 100%;
+      }
+
+      .course-grid,
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .achievement-card {
+        grid-column: auto;
+      }
+
+      .motivation {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-leaf"></i>
+        <h2>Tech-Home</h2>
+      </div>
+
+      <nav class="nav-menu" aria-label="Dashboard navigation">
+        <a href="dashboard.html" class="nav-link active"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="courses.html" class="nav-link"><i class="fa-solid fa-play"></i><span>My Courses</span></a>
+        <a href="catalog.html" class="nav-link"><i class="fa-solid fa-grip"></i><span>Course Catalog</span></a>
+        <a href="exams.html" class="nav-link"><i class="fa-solid fa-clipboard-list"></i><span>Exams</span></a>
+        <a href="workspace.html?section=schedule" class="nav-link"><i class="fa-solid fa-calendar-days"></i><span>Schedule</span></a>
+        <a href="workspace.html?section=chat" class="nav-link"><i class="fa-solid fa-comment-dots"></i><span>Chat</span></a>
+        <a href="workspace.html?section=friends" class="nav-link"><i class="fa-solid fa-user-group"></i><span>Friends</span></a>
+        <a href="workspace.html?section=achievements" class="nav-link"><i class="fa-solid fa-trophy"></i><span>Achievements</span></a>
+        <a href="workspace.html?section=settings" class="nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a href="workspace.html?section=help" class="nav-link"><i class="fa-solid fa-circle-question"></i><span>Help</span></a>
+        <a href="Index.html" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+      </nav>
+
+      <div class="premium-card">
+        <div class="premium-image">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <h3>Upgrade to Premium</h3>
+        <p>Unlock more features and get certified!</p>
+        <a href="workspace.html?section=premium" class="premium-button">Go Premium <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="welcome">
+          <small>Welcome back 👋</small>
+          <h1 id="dashboard-name">Student</h1>
+        </div>
+        <input class="search" type="search" placeholder="Search courses, exams here..." aria-label="Search courses">
+        <div class="profile">
+          <span class="avatar" id="profile-avatar">S</span>
+          <span id="profile-name">Student</span>
+        </div>
+      </header>
+
+      <div class="section-title">
+        <h2>Active Courses</h2>
+        <a href="courses.html">See All →</a>
+      </div>
+
+      <section class="course-grid" aria-label="Active courses">
+        <article class="course-card">
+          <div class="course-art"><span>&lt;/&gt;</span></div>
+          <div class="course-content">
+            <h3>Web Development (Beginner to Advanced)</h3>
+            <div class="course-meta"><span>48 Tutorials</span><span>65% complete</span></div>
+            <div class="progress"><span style="width:65%"></span></div>
+          </div>
+        </article>
+        <article class="course-card">
+          <div class="course-art"><span>UI/UX</span></div>
+          <div class="course-content">
+            <h3>UI/UX Design Fundamentals</h3>
+            <div class="course-meta"><span>47 Tutorials</span><span>30% complete</span></div>
+            <div class="progress"><span style="width:30%"></span></div>
+          </div>
+        </article>
+        <article class="course-card">
+          <div class="course-art"><span>DATA</span></div>
+          <div class="course-content">
+            <h3>Data Science Essentials</h3>
+            <div class="course-meta"><span>48 Tutorials</span><span>88% complete</span></div>
+            <div class="progress"><span style="width:88%"></span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="stat-card">
+          <h2>Exam Grade Statistics</h2>
+          <div class="chart">
+            <canvas id="gradeChart" aria-label="Monthly exam grade chart"></canvas>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <h2>Learning Stats</h2>
+          <div class="metric-list">
+            <div class="metric"><span class="metric-icon">🎓</span><div><strong>100+</strong><small>Total Courses</small></div></div>
+            <div class="metric"><span class="metric-icon">◷</span><div><strong>245+</strong><small>Hours Spent</small></div></div>
+            <div class="metric"><span class="metric-icon">✓</span><div><strong>12</strong><small>Completed Courses</small></div></div>
+          </div>
+        </article>
+
+        <article class="exam-card">
+          <small>UPCOMING EXAM</small>
+          <h2>HTML Fundamentals</h2>
+          <p>December 16, 2026 · 10:00 AM</p>
+          <div class="countdown">
+            <div><strong id="days">02</strong><small>Days</small></div>
+            <div><strong id="hours">16</strong><small>Hours</small></div>
+            <div><strong id="minutes">45</strong><small>Mins</small></div>
+            <div><strong id="seconds">30</strong><small>Secs</small></div>
+          </div>
+          <a class="exam-details-button" href="exams.html">View Details →</a>
+        </article>
+
+        <article class="achievement-card">
+          <h2>Achievements</h2>
+          <div class="achievements">
+            <div class="achievement"><span>🏆</span>Complete 5 Courses</div>
+            <div class="achievement"><span>🥈</span>Available On Time</div>
+            <div class="achievement"><span>🥉</span>500 Study Hours</div>
+            <div class="achievement"><span>⭐</span>Clear 10 Exams</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="motivation">
+        <div>
+          <h2 id="motivation-name">Keep Learning!</h2>
+          <p>You're doing great on your learning journey.</p>
+        </div>
+        <a href="courses.html">Continue Learning →</a>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const examDate = new Date("December 16, 2026 10:00:00").getTime();
+
+    function updateCountdown() {
+      const difference = examDate - Date.now();
+
+      if (difference <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach((id) => {
+          document.getElementById(id).textContent = "00";
+        });
+        return;
+      }
+
+      const values = {
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((difference / (1000 * 60)) % 60),
+        seconds: Math.floor((difference / 1000) % 60)
+      };
+
+      Object.entries(values).forEach(([id, value]) => {
+        document.getElementById(id).textContent = String(value).padStart(2, "0");
+      });
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const progress = window.techHome.readProgress();
+    const examScores = progress.examResults.map((result) => result.percentage);
+    const chartScores = examScores.length
+      ? [...Array(12).fill(null).map((_, index) => examScores[index] ?? null)].filter((score) => score !== null)
+      : [72, 76, 81, 79, 84, 87];
+
+    new Chart(document.getElementById("gradeChart"), {
+      type: "line",
+      data: {
+        labels: examScores.length
+          ? examScores.map((_, index) => `Exam ${index + 1}`)
+          : ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+        datasets: [{
+          label: "Exam Grades",
+          data: chartScores,
+          borderColor: "#7139df",
+          backgroundColor: "rgba(113, 57, 223, 0.20)",
+          borderWidth: 2,
+          fill: true,
+          tension: 0.4,
+          pointRadius: 3,
+          pointBackgroundColor: "#7139df"
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            min: 0,
+            max: 100,
+            ticks: { stepSize: 20, font: { size: 10 } },
+            grid: { color: "#eeeaf8" }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 9 } }
+          }
+        }
+      }
+    });
+
+    const storedUser = JSON.parse(localStorage.getItem("techHomeUser") || "null");
+    const latestExam = progress.examResults.at(-1);
+    if (latestExam) {
+      document.querySelector(".exam-card p").textContent =
+        `Latest score: ${latestExam.percentage}% · ${latestExam.completedAt.slice(0, 10)}`;
+    }
+    const name = storedUser?.name?.trim() || "Student";
+    const firstName = name.split(/\s+/)[0];
+    const initials = name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+
+    document.querySelector("#dashboard-name").textContent = name;
+    document.querySelector("#profile-name").textContent = firstName;
+    document.querySelector("#profile-avatar").textContent = initials || "S";
+    document.querySelector("#motivation-name").textContent = `Keep Learning, ${firstName}!`;
+  </script>
+</body>
+</html>

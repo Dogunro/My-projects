@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Workspace - Tech-Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --purple: #6138d9;
+      --ink: #211b55;
+      --muted: #706b8d;
+      --line: #e5e0f3;
+      --green: #20b76a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f3f0fa;
+      font-family: Inter, ui-rounded, "Segoe UI", Arial, sans-serif;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 14px;
+      color: #fff;
+      background: linear-gradient(180deg, #6330e8, #4820c5, #35149f);
+      border-radius: 20px;
+    }
+
+    .logo { margin-bottom: 24px; text-align: center; }
+    .logo i { display: block; margin-bottom: 8px; font-size: 42px; }
+    .logo h2 { margin: 0; font-size: 18px; }
+    .nav-menu { display: flex; flex-direction: column; gap: 6px; }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #eee9ff;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .nav-link i { width: 20px; font-size: 16px; text-align: center; }
+    .nav-link:hover, .nav-link.active { color: #fff; background: rgba(255,255,255,.18); }
+
+    .main { min-width: 0; padding: 18px 22px 28px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 70px;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(57, 38, 118, .08);
+    }
+
+    .back-button, .icon-button {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 11px;
+      color: var(--purple);
+      background: #f1edff;
+      text-decoration: none;
+    }
+
+    .topbar h1 { margin: 0; font-size: 22px; }
+    .topbar p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 16px;
+    }
+
+    .panel, .side-panel {
+      padding: 22px;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(57, 38, 118, .08);
+    }
+
+    .panel h2, .side-panel h2 { margin: 0 0 16px; font-size: 20px; }
+    .panel p { color: var(--muted); line-height: 1.65; }
+
+    .list { display: grid; gap: 10px; }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .list-item i { width: 22px; color: var(--purple); text-align: center; }
+    .list-item div { flex: 1; }
+    .list-item strong { display: block; }
+    .list-item small { color: var(--muted); }
+
+    .action-button, .primary-button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 9px;
+      color: var(--purple);
+      background: #eee8ff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .primary-button { color: #fff; background: var(--purple); }
+
+    .form-grid { display: grid; gap: 12px; }
+
+    .form-grid label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; }
+
+    .form-grid input, .form-grid textarea, .form-grid select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #faf9fe;
+      font: inherit;
+    }
+
+    .form-grid textarea { min-height: 90px; resize: vertical; }
+
+    .status {
+      display: none;
+      margin-top: 12px;
+      padding: 11px;
+      border-radius: 9px;
+      color: #167348;
+      background: #daf7e8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status.visible { display: block; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat { padding: 16px; border-radius: 12px; background: #f7f4ff; text-align: center; }
+    .stat strong { display: block; color: var(--purple); font-size: 24px; }
+    .stat span { color: var(--muted); font-size: 11px; }
+
+    .chat-log {
+      display: grid;
+      gap: 10px;
+      min-height: 280px;
+      margin-bottom: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f7f4ff;
+    }
+
+    .message {
+      max-width: 78%;
+      padding: 10px 12px;
+      border-radius: 12px 12px 12px 3px;
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .message.mine {
+      justify-self: end;
+      color: #fff;
+      background: var(--purple);
+      border-radius: 12px 12px 3px 12px;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .dashboard { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; }
+      .nav-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo"><i class="fa-solid fa-leaf"></i><h2>Tech-Home</h2></div>
+      <nav class="nav-menu">
+        <a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i>Home</a>
+        <a class="nav-link" href="courses.html"><i class="fa-solid fa-play"></i>My Courses</a>
+        <a class="nav-link" href="catalog.html"><i class="fa-solid fa-grip"></i>Course Catalog</a>
+        <a class="nav-link" href="exams.html"><i class="fa-solid fa-clipboard-list"></i>Exams</a>
+        <a class="nav-link" href="?section=schedule"><i class="fa-solid fa-calendar-days"></i>Schedule</a>
+        <a class="nav-link" href="?section=chat"><i class="fa-solid fa-comment-dots"></i>Chat</a>
+        <a class="nav-link" href="?section=friends"><i class="fa-solid fa-user-group"></i>Friends</a>
+        <a class="nav-link" href="?section=achievements"><i class="fa-solid fa-trophy"></i>Achievements</a>
+        <a class="nav-link" href="?section=settings"><i class="fa-solid fa-gear"></i>Settings</a>
+        <a class="nav-link" href="?section=help"><i class="fa-solid fa-circle-question"></i>Help</a>
+        <a class="nav-link" href="Index.html"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <a class="back-button" href="dashboard.html" aria-label="Back to dashboard"><i class="fa-solid fa-arrow-left"></i></a>
+        <div><h1 id="page-title">Learning Workspace</h1><p id="page-description"></p></div>
+      </header>
+      <div class="workspace">
+        <section class="panel" id="main-panel"></section>
+        <aside class="side-panel" id="side-panel"></aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const section = new URLSearchParams(window.location.search).get("section") || "schedule";
+    const mainPanel = document.querySelector("#main-panel");
+    const sidePanel = document.querySelector("#side-panel");
+    const title = document.querySelector("#page-title");
+    const description = document.querySelector("#page-description");
+
+    const sections = {
+      schedule: {
+        title: "Study Schedule",
+        description: "Plan and track your learning sessions.",
+        main: `<h2>Upcoming Sessions</h2><div class="list">
+          <div class="list-item"><i class="fa-solid fa-code"></i><div><strong>Web Development Practice</strong><small>Today · 4:00 PM · 60 minutes</small></div><a class="action-button" href="course-detail.html?course=web-development">Open Course</a></div>
+          <div class="list-item"><i class="fa-solid fa-clipboard-check"></i><div><strong>HTML Fundamentals Exam</strong><small>Dec 16 · 10:00 AM · 30 minutes</small></div><a class="action-button" href="exams.html">View Exam</a></div>
+        </div><form class="form-grid" id="schedule-form"><label>Session title<input name="title" required></label><label>Date and time<input type="datetime-local" name="date" required></label><button class="primary-button" type="submit">Add Study Session</button><div class="status"></div></form>`,
+        side: `<h2>Study Summary</h2><div class="stat-grid"><div class="stat"><strong>5</strong><span>Sessions this week</span></div><div class="stat"><strong>4h</strong><span>Planned study</span></div><div class="stat"><strong>82%</strong><span>Attendance</span></div></div>`
+      },
+      chat: {
+        title: "Study Chat",
+        description: "Message your instructors and learning group.",
+        main: `<h2>Web Development Group</h2><div class="chat-log" id="chat-log"><div class="message">Welcome! Share your questions about this week's lesson.</div></div><form class="form-grid" id="chat-form"><label>Message<input name="message" required autocomplete="off"></label><button class="primary-button" type="submit">Send Message</button></form>`,
+        side: `<h2>Group Members</h2><div class="list"><div class="list-item"><i class="fa-solid fa-user"></i><div><strong>John Smith</strong><small>Instructor · Online</small></div></div><div class="list-item"><i class="fa-solid fa-user"></i><div><strong>Sarah Johnson</strong><small>Student · Online</small></div></div></div>`
+      },
+      friends: {
+        title: "Learning Friends",
+        description: "Connect with learners and compare progress.",
+        main: `<h2>Your Learning Circle</h2><div class="list">
+          <div class="list-item"><i class="fa-solid fa-user"></i><div><strong>Sarah Johnson</strong><small>UI/UX learner · 64% average</small></div><button class="action-button" data-message="Sarah">Message</button></div>
+          <div class="list-item"><i class="fa-solid fa-user"></i><div><strong>Mike Brown</strong><small>Data Science learner · 78% average</small></div><button class="action-button" data-message="Mike">Message</button></div>
+        </div>`,
+        side: `<h2>Invite a Friend</h2><form class="form-grid" id="invite-form"><label>Email<input type="email" name="email" required></label><button class="primary-button" type="submit">Send Invite</button><div class="status"></div></form>`
+      },
+      achievements: {
+        title: "Achievements",
+        description: "Review earned milestones and certificates.",
+        main: `<h2>Earned Achievements</h2><div class="list">
+          <div class="list-item"><i class="fa-solid fa-trophy"></i><div><strong>First Course Completed</strong><small>Earned Dec 10, 2026</small></div></div>
+          <div class="list-item"><i class="fa-solid fa-star"></i><div><strong>Quiz Master</strong><small>Scored 90% or higher</small></div></div>
+          <div class="list-item"><i class="fa-solid fa-clock"></i><div><strong>Dedicated Learner</strong><small>Completed 100 study hours</small></div></div>
+        </div>`,
+        side: `<h2>Progress</h2><div class="stat-grid"><div class="stat"><strong>3</strong><span>Badges earned</span></div><div class="stat"><strong>2</strong><span>Certificates</span></div><div class="stat"><strong>67%</strong><span>Next milestone</span></div></div>`
+      },
+      settings: {
+        title: "Account Settings",
+        description: "Manage your profile and learning preferences.",
+        main: `<h2>Profile Settings</h2><form class="form-grid" id="settings-form"><label>Full name<input name="name" required></label><label>Email<input type="email" name="email" required></label><label>Learning goal<select name="goal"><option>Become job-ready</option><option>Learn a new skill</option><option>Prepare for certification</option></select></label><button class="primary-button" type="submit">Save Settings</button><div class="status"></div></form>`,
+        side: `<h2>Preferences</h2><div class="list"><div class="list-item"><i class="fa-solid fa-bell"></i><div><strong>Study reminders</strong><small>Enabled</small></div></div><div class="list-item"><i class="fa-solid fa-envelope"></i><div><strong>Course updates</strong><small>Enabled</small></div></div></div>`
+      },
+      help: {
+        title: "Help Center",
+        description: "Find answers and contact learning support.",
+        main: `<h2>Frequently Asked Questions</h2><div class="list">
+          <div class="list-item"><i class="fa-solid fa-circle-question"></i><div><strong>How do I continue a course?</strong><small>Open My Courses and choose Continue Learning.</small></div></div>
+          <div class="list-item"><i class="fa-solid fa-circle-question"></i><div><strong>How are exam scores calculated?</strong><small>Your score is the percentage of correct answers.</small></div></div>
+          <div class="list-item"><i class="fa-solid fa-circle-question"></i><div><strong>Where are my certificates?</strong><small>Completed courses appear in Achievements.</small></div></div>
+        </div>`,
+        side: `<h2>Contact Support</h2><form class="form-grid" id="help-form\"><label>Question<textarea name="question" required></textarea></label><button class="primary-button" type="submit">Send Request</button><div class="status"></div></form>`
+      },
+      premium: {
+        title: "Tech-Home Premium",
+        description: "Unlock advanced learning tools and certificates.",
+        main: `<h2>Premium Plan</h2><p>Get unlimited course access, downloadable resources, mentor feedback, and verified certificates.</p><div class="stat-grid"><div class="stat"><strong>Unlimited</strong><span>Courses</span></div><div class="stat"><strong>24/7</strong><span>Mentor support</span></div><div class="stat"><strong>Verified</strong><span>Certificates</span></div></div><button class="primary-button" id="activate-premium" type="button">Activate Premium</button><div class="status" id="premium-status"></div>`,
+        side: `<h2>Plan Details</h2><div class="list"><div class="list-item"><i class="fa-solid fa-check"></i><div><strong>All courses included</strong><small>No additional course fees</small></div></div><div class="list-item"><i class="fa-solid fa-check"></i><div><strong>Certificate access</strong><small>For every completed course</small></div></div></div>`
+      },
+      progress: {
+        title: "Learning Progress",
+        description: "A summary of your enrolled courses and exam results.",
+        main: `<h2>Course Progress</h2><div class="list" id="progress-list"></div>`,
+        side: `<h2>Performance</h2><div class="stat-grid" id="progress-stats"></div>`
+      },
+      certificate: {
+        title: "Course Certificate",
+        description: "Your verified completion record.",
+        main: `<h2>Data Science Essentials</h2><p>This certificate confirms successful completion of the Data Science Essentials course.</p><div class="stat"><strong>Completed</strong><span>December 10, 2026</span></div>`,
+        side: `<h2>Certificate Details</h2><div class="list"><div class="list-item"><i class="fa-solid fa-award"></i><div><strong>Verified</strong><small>Tech-Home learning record</small></div></div></div>`
+      },
+      notifications: {
+        title: "Notifications",
+        description: "Your latest learning updates.",
+        main: `<h2>Recent Notifications</h2><div class="list"><div class="list-item"><i class="fa-solid fa-calendar"></i><div><strong>Exam reminder</strong><small>HTML Fundamentals begins December 16.</small></div></div><div class="list-item"><i class="fa-solid fa-trophy"></i><div><strong>Achievement unlocked</strong><small>You earned the Dedicated Learner badge.</small></div></div></div>`,
+        side: `<h2>Notification Settings</h2><p>Study reminders and course updates are enabled.</p>`
+      }
+    };
+
+    const selected = sections[section] || sections.schedule;
+    title.textContent = selected.title;
+    description.textContent = selected.description;
+    mainPanel.innerHTML = selected.main;
+    sidePanel.innerHTML = selected.side;
+
+    const user = JSON.parse(localStorage.getItem("techHomeUser") || "null");
+    if (section === "settings" && user) {
+      document.querySelector('[name="name"]').value = user.name || "";
+      document.querySelector('[name="email"]').value = user.email || "";
+    }
+
+    document.querySelectorAll("form").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (form.id === "settings-form") {
+          localStorage.setItem("techHomeUser", JSON.stringify({
+            name: form.elements.name.value.trim(),
+            email: form.elements.email.value.trim()
+          }));
+        }
+        const status = form.querySelector(".status");
+        if (status) {
+          status.textContent = form.id === "chat-form" ? "Message sent." : "Changes saved successfully.";
+          status.classList.add("visible");
+        }
+        if (form.id === "chat-form") {
+          const message = form.elements.message.value.trim();
+          const log = document.querySelector("#chat-log");
+          const item = document.createElement("div");
+          item.className = "message mine";
+          item.textContent = message;
+          log.append(item);
+          form.reset();
+        }
+        if (form.id === "schedule-form") {
+          const sessions = JSON.parse(localStorage.getItem("techHomeSchedule") || "[]");
+          sessions.push({
+            title: form.elements.title.value.trim(),
+            date: form.elements.date.value
+          });
+          localStorage.setItem("techHomeSchedule", JSON.stringify(sessions));
+        }
+        if (form.id === "invite-form") {
+          const invites = JSON.parse(localStorage.getItem("techHomeInvites") || "[]");
+          invites.push(form.elements.email.value.trim());
+          localStorage.setItem("techHomeInvites", JSON.stringify(invites));
+        }
+        if (form.id === "help-form") {
+          const requests = JSON.parse(localStorage.getItem("techHomeSupportRequests") || "[]");
+          requests.push(form.elements.question.value.trim());
+          localStorage.setItem("techHomeSupportRequests", JSON.stringify(requests));
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-message]").forEach((button) => {
+      button.addEventListener("click", () => {
+        window.location.href = "?section=chat";
+      });
+    });
+
+    if (section === "premium" && localStorage.getItem("techHomePremium") === "true") {
+      const button = document.querySelector("#activate-premium");
+      button.textContent = "Premium Activated";
+      button.disabled = true;
+      document.querySelector("#premium-status").textContent = "Premium access is active.";
+      document.querySelector("#premium-status").classList.add("visible");
+    }
+
+    document.querySelector("#activate-premium")?.addEventListener("click", (event) => {
+      localStorage.setItem("techHomePremium", "true");
+      event.currentTarget.textContent = "Premium Activated";
+      event.currentTarget.disabled = true;
+      document.querySelector("#premium-status").textContent = "Premium access is now active.";
+      document.querySelector("#premium-status").classList.add("visible");
+    });
+
+    if (section === "progress") {
+      const progress = window.techHome.readProgress();
+      const courses = [
+        ["web-development", "Web Development", 65],
+        ["uiux", "UI/UX Design", 30],
+        ["data-science", "Data Science", 100],
+        ["python", "Python Programming", 40]
+      ];
+      document.querySelector("#progress-list").innerHTML = courses.map(([key, name, defaultValue]) => {
+        const value = progress.courseProgress[key] ?? defaultValue;
+        return `<div class="list-item"><i class="fa-solid fa-book"></i><div><strong>${name}</strong><small>${value}% complete</small></div><a class="action-button" href="course-detail.html?course=${key}">Open</a></div>`;
+      }).join("");
+      const examResults = progress.examResults;
+      const average = examResults.length
+        ? Math.round(examResults.reduce((total, item) => total + item.percentage, 0) / examResults.length)
+        : 87;
+      document.querySelector("#progress-stats").innerHTML =
+        `<div class="stat"><strong>${average}%</strong><span>Exam average</span></div><div class="stat"><strong>${examResults.length}</strong><span>Exams completed</span></div><div class="stat"><strong>${progress.enrolled.length}</strong><span>Courses enrolled</span></div>`;
+    }
+  </script>
+</body>
+</html>
